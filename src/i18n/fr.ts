@@ -110,10 +110,10 @@ const fr: Dict = {
       {
         id: 'shipwreck',
         option: '2',
-        title: 'Épave japonaise, jardin de corail Leandi et récif de Lipah',
+        title: 'Épave japonaise, jardin de corail Lean et récif de Lipah',
         blurb:
           'Découvrez l’épave d’Amed, ses jardins de corail vivants et une vie marine magnifique.',
-        spots: ['Épave japonaise', 'Jardin de corail Leandi', 'Récif de Lipah'],
+        spots: ['Épave japonaise', 'Jardin de corail Lean', 'Récif de Lipah'],
         image: 'softCoral',
         imageAlt: 'Corail mou orange et poissons sur une patate de corail à Amed',
         highlights: ['Épave', 'Jardins de corail', 'Vie marine'],
@@ -198,7 +198,7 @@ const fr: Dict = {
     items: [
       {
         q: 'Quel itinéraire choisir ?',
-        a: 'L’option 1 associe les statues du temple sous-marin à Turtle Point et à un récif de corail. L’option 2 mène à l’épave japonaise, au jardin de corail Leandi et au récif de Lipah. Si vous hésitez, dites-nous sur WhatsApp ce que vous aimeriez voir : nous vous proposerons l’itinéraire qui convient à votre journée.',
+        a: 'L’option 1 associe les statues du temple sous-marin à Turtle Point et à un récif de corail. L’option 2 mène à l’épave japonaise, au jardin de corail Lean et au récif de Lipah. Si vous hésitez, dites-nous sur WhatsApp ce que vous aimeriez voir : nous vous proposerons l’itinéraire qui convient à votre journée.',
       },
       {
         q: 'Qu’est-ce qui est compris dans la sortie ?',

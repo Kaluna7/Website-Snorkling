@@ -110,10 +110,10 @@ const en: Dict = {
       {
         id: 'shipwreck',
         option: '2',
-        title: 'Japanese Shipwreck, Leandi Coral Garden & Lipah Coral Reef',
+        title: 'Japanese Shipwreck, Lean Coral Garden & Lipah Coral Reef',
         blurb:
           'Discover Amed’s underwater shipwreck, vibrant coral gardens, and beautiful marine life.',
-        spots: ['Japanese Shipwreck', 'Leandi Coral Garden', 'Lipah Coral Reef'],
+        spots: ['Japanese Shipwreck', 'Lean Coral Garden', 'Lipah Coral Reef'],
         image: 'softCoral',
         imageAlt: 'Orange soft coral and reef fish on a coral bommie in Amed',
         highlights: ['Shipwreck', 'Coral gardens', 'Marine life'],
@@ -198,7 +198,7 @@ const en: Dict = {
     items: [
       {
         q: 'Which route should I choose?',
-        a: 'Option 1 combines the underwater statues of the temple with Turtle Point and a coral reef. Option 2 takes you to the Japanese shipwreck, Leandi Coral Garden and Lipah reef. If you are not sure, tell us on WhatsApp what you would most like to see and we will suggest the route that fits your day.',
+        a: 'Option 1 combines the underwater statues of the temple with Turtle Point and a coral reef. Option 2 takes you to the Japanese shipwreck, Lean Coral Garden and Lipah reef. If you are not sure, tell us on WhatsApp what you would most like to see and we will suggest the route that fits your day.',
       },
       {
         q: 'What is included in the trip?',

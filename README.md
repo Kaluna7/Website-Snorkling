@@ -65,6 +65,8 @@ The site is static, so Cloudflare only needs the built folder.
 
 ## Notes
 
+- The hero headline types through the phrases in `typedPhrases` (`src/features/hero/Hero.astro`) and erases them again. `prefers-reduced-motion` keeps the first phrase static.
+
 - Images are WebP with generated widths, lazily loaded below the fold.
 - All motion is CSS and respects `prefers-reduced-motion`.
 - The gallery lightbox is the only client island besides the FAQ accordion.

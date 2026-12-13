@@ -8,6 +8,21 @@ const facts = [
   'Gear included',
   'Photos & video',
 ];
+
+/**
+ * The headline types these in turn after "Discover Amed's".
+ * The first one is the static text, so crawlers and no-JS visitors read a
+ * complete sentence. `longest` reserves the height so nothing jumps.
+ */
+const typedPhrases = [
+  'underwater beauty',
+  'coral gardens',
+  'turtle point',
+  'sunken statues',
+  'jukung mornings',
+  'reef drop-offs',
+];
+const longestPhrase = typedPhrases.reduce((a, b) => (b.length > a.length ? b : a));
 ---
 
 <section
@@ -47,7 +62,14 @@ const facts = [
         <h1
           class="mt-5 font-display text-[clamp(2.9rem,7.9vw,6.4rem)] font-extrabold uppercase leading-[0.86] tracking-[-0.015em]"
         >
-          Discover Amed’s<br class="hidden sm:block" /> underwater beauty
+          Discover Amed’s
+          <span class="type-line" data-typewriter data-phrases={JSON.stringify(typedPhrases)}>
+            <span class="type-sizer" aria-hidden="true">{longestPhrase}</span>
+            <span class="type-flow">
+              <span data-typewriter-text>{typedPhrases[0]}</span>
+              <span class="type-caret" aria-hidden="true"></span>
+            </span>
+          </span>
         </h1>
 
         <p class="mt-6 max-w-xl text-[1.05rem] leading-relaxed text-salt/80 md:text-[1.15rem]">
@@ -135,6 +157,60 @@ const facts = [
   <p class="sr-only">{site.name} — {site.tagline}</p>
 </section>
 
+<script>
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  document.querySelectorAll<HTMLElement>('[data-typewriter]').forEach((line) => {
+    const text = line.querySelector<HTMLElement>('[data-typewriter-text]');
+    const phrases: string[] = JSON.parse(line.dataset.phrases ?? '[]');
+    if (!text || phrases.length < 2 || reduceMotion.matches) return;
+
+    const TYPE_MS = 62;
+    const ERASE_MS = 28;
+    const HOLD_MS = 1700;
+    const GAP_MS = 320;
+
+    let timer = 0;
+    let phraseIndex = 0;
+
+    const schedule = (run: () => void, delay: number) => {
+      timer = window.setTimeout(run, delay);
+    };
+
+    const type = (phrase: string, next: number) => {
+      if (document.hidden) return schedule(() => type(phrase, next), 350);
+      text.textContent = phrase.slice(0, next + 1);
+      if (next + 1 < phrase.length) schedule(() => type(phrase, next + 1), TYPE_MS);
+      else schedule(() => erase(), HOLD_MS);
+    };
+
+    const erase = () => {
+      if (document.hidden) return schedule(erase, 350);
+      const current = text.textContent ?? '';
+      if (current.length === 0) {
+        phraseIndex = (phraseIndex + 1) % phrases.length;
+        return schedule(() => type(phrases[phraseIndex], 0), GAP_MS);
+      }
+      text.textContent = current.slice(0, -1);
+      schedule(erase, ERASE_MS);
+    };
+
+    const stop = () => {
+      window.clearTimeout(timer);
+      line.classList.remove('is-typing');
+      text.textContent = phrases[0];
+    };
+
+    // The first phrase is already in the markup: read it, then start over.
+    line.classList.add('is-typing');
+    schedule(erase, HOLD_MS);
+
+    reduceMotion.addEventListener('change', (event) => {
+      if (event.matches) stop();
+    });
+  });
+</script>
+
 <style>
   .hero-media {
     animation: hero-drift 26s ease-in-out infinite alternate;
@@ -142,6 +218,49 @@ const facts = [
 
   .hero-in {
     animation: hero-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  /* Rotating headline. The hidden sizer holds the height of the longest
+     phrase, so typing and erasing never shift the buttons below. */
+  .type-line {
+    position: relative;
+    display: block;
+    text-wrap: balance;
+  }
+
+  .type-sizer {
+    display: block;
+    visibility: hidden;
+  }
+
+  .type-flow {
+    position: absolute;
+    inset: 0;
+  }
+
+  .type-caret {
+    display: inline-block;
+    width: 0.075em;
+    height: 0.72em;
+    margin-left: 0.08em;
+    background-color: var(--color-signal);
+    opacity: 0;
+  }
+
+  .type-line.is-typing .type-caret {
+    opacity: 1;
+    animation: hero-caret 1.05s steps(1, end) infinite;
+  }
+
+  @keyframes hero-caret {
+    0%,
+    54% {
+      opacity: 1;
+    }
+    55%,
+    100% {
+      opacity: 0;
+    }
   }
 
   @keyframes hero-drift {
@@ -167,6 +286,10 @@ const facts = [
   @media (prefers-reduced-motion: reduce) {
     .hero-media,
     .hero-in {
+      animation: none;
+    }
+
+    .type-line.is-typing .type-caret {
       animation: none;
     }
   }

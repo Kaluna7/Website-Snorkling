@@ -26,7 +26,7 @@ import { photos, trips, waLink } from '@/lib/site';
       {
         trips.map((trip, index) => (
           <article
-            class="reveal group relative flex min-h-[30rem] flex-col justify-end overflow-hidden rounded-panel bg-abyss md:min-h-[34rem]"
+            class="reveal group relative isolate flex min-h-[30rem] flex-col justify-end overflow-hidden rounded-panel bg-abyss md:min-h-[34rem]"
             style={`transition-delay:${index * 110}ms`}
           >
             <Image
@@ -35,15 +35,15 @@ import { photos, trips, waLink } from '@/lib/site';
               widths={[520, 760, 1000]}
               sizes="(min-width: 768px) 46vw, 92vw"
               loading="lazy"
-              class="absolute inset-0 -z-10 size-full object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] group-hover:scale-[1.04]"
+              class="absolute inset-0 size-full object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] group-hover:scale-[1.04]"
             />
             <div
-              class="absolute inset-0 -z-10 bg-linear-to-t from-abyss via-abyss/65 to-abyss/10"
+              class="absolute inset-0 bg-linear-to-t from-abyss via-abyss/65 to-abyss/10"
               aria-hidden="true"
             >
             </div>
 
-            <div class="p-6 text-salt md:p-8">
+            <div class="relative p-6 text-salt md:p-8">
               <p class="flex items-center gap-2.5 text-[0.76rem] font-semibold uppercase tracking-[0.18em] text-reef-soft">
                 <span class="h-px w-6 bg-signal"></span>
                 {trip.kicker}

@@ -26,7 +26,7 @@ const longestPhrase = typedPhrases.reduce((a, b) => (b.length > a.length ? b : a
 ---
 
 <section
-  class="relative isolate flex min-h-[92svh] flex-col justify-end overflow-hidden bg-abyss text-salt md:min-h-[100svh]"
+  class="relative isolate flex min-h-svh flex-col justify-end overflow-hidden bg-abyss text-salt"
 >
   <div class="absolute inset-0 -z-10 overflow-hidden">
     <Image
@@ -51,7 +51,7 @@ const longestPhrase = typedPhrases.reduce((a, b) => (b.length > a.length ? b : a
     <div class="grain absolute inset-0" aria-hidden="true"></div>
   </div>
 
-  <div class="wrap relative pb-14 pt-28 md:pb-16 md:pt-32">
+  <div class="wrap hero-body relative pb-14 pt-28 md:pb-16 md:pt-32">
     <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_17rem] lg:items-end">
       <div class="hero-in">
         <p class="flex items-center gap-3 text-[0.8rem] font-medium uppercase tracking-[0.2em] text-reef-soft">
@@ -126,7 +126,7 @@ const longestPhrase = typedPhrases.reduce((a, b) => (b.length > a.length ? b : a
 
   <div class="wrap relative">
     <ul
-      class="grid grid-cols-2 gap-x-6 gap-y-4 border-t border-white/15 py-6 text-[0.9rem] text-salt/80 sm:grid-cols-4 md:text-[0.95rem]"
+      class="grid grid-cols-2 gap-x-6 gap-y-4 border-t border-white/15 pb-14 pt-6 text-[0.9rem] text-salt/80 sm:grid-cols-4 md:pb-6 md:text-[0.95rem]"
     >
       {
         facts.map((fact) => (
@@ -218,6 +218,14 @@ const longestPhrase = typedPhrases.reduce((a, b) => (b.length > a.length ? b : a
 
   .hero-in {
     animation: hero-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  /* Short laptop windows: tighten the opening so it still fits one screen. */
+  @media (min-width: 768px) and (max-height: 820px) {
+    .hero-body {
+      padding-top: 5.5rem;
+      padding-bottom: 2rem;
+    }
   }
 
   /* Rotating headline. The hidden sizer holds the height of the longest

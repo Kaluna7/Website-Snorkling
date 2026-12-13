@@ -84,20 +84,20 @@ import { nav, site, waLink, waMessages } from '@/lib/site';
     <div
       id="mobile-nav"
       hidden
-      class="mt-2 h-[calc(100svh-5rem)] overflow-y-auto rounded-[1.6rem] border border-line bg-salt px-4 text-ink shadow-float md:h-[calc(100svh-6rem)] md:px-5 lg:hidden"
+      class="mt-2 max-h-[calc(100svh-7rem)] overflow-y-auto rounded-[1.6rem] border border-line bg-salt px-4 text-ink shadow-float md:max-h-[calc(100svh-8rem)] md:px-5 lg:hidden"
     >
-      <nav class="flex h-full flex-col py-4" aria-label="Sections">
+      <nav class="flex flex-col py-4" aria-label="Sections">
         {
           nav.map((item) => (
             <a
               href={item.href}
-              class="border-b border-line-soft py-3.5 font-display text-2xl font-semibold uppercase tracking-wide last:border-0"
+              class="border-b border-line-soft py-3 font-display text-[1.35rem] font-semibold uppercase tracking-wide last:border-0"
             >
               {item.label}
             </a>
           ))
         }
-        <p class="mt-auto max-w-xs text-[0.95rem] leading-relaxed text-ink-soft">
+        <p class="mt-6 max-w-xs text-[0.95rem] leading-relaxed text-ink-soft">
           Private snorkeling, sailing and fishing trips from Amed, East Bali.
         </p>
         <a

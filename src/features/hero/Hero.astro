@@ -51,8 +51,8 @@ const longestPhrase = typedPhrases.reduce((a, b) => (b.length > a.length ? b : a
     <div class="grain absolute inset-0" aria-hidden="true"></div>
   </div>
 
-  <div class="wrap hero-body relative pb-14 pt-28 md:pb-16 md:pt-32">
-    <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_17rem] lg:items-end">
+  <div class="wrap hero-body relative flex flex-1 flex-col justify-center pb-14 pt-28 md:pb-16 md:pt-32">
+    <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-end">
       <div class="hero-in">
         <p class="flex items-center gap-3 text-[0.8rem] font-medium uppercase tracking-[0.2em] text-reef-soft">
           <span class="h-px w-8 bg-signal"></span>
@@ -110,10 +110,10 @@ const longestPhrase = typedPhrases.reduce((a, b) => (b.length > a.length ? b : a
         <Image
           src={photos.sunsetJukung}
           alt="Traditional jukung boats on the water at Amed with Mount Agung at sunset"
-          widths={[280, 420]}
-          sizes="304px"
+          widths={[360, 560, 760]}
+          sizes="(min-width: 1280px) 352px, 320px"
           loading="lazy"
-          class="h-60 w-full object-cover"
+          class="h-72 w-full object-cover xl:h-80"
         />
         <figcaption
           class="absolute inset-x-0 bottom-0 bg-linear-to-t from-abyss/90 to-transparent px-4 pb-3 pt-10 text-[0.82rem] leading-snug text-salt/85"

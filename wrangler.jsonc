@@ -1,0 +1,13 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "snorkeling-lokal-amed",
+  "compatibility_date": "2026-12-01",
+  // The site is fully static: `astro build` writes every page and asset into
+  // ./dist, so this Worker only serves that folder as static assets.
+  "assets": {
+    "directory": "./dist",
+  },
+  "observability": {
+    "enabled": true,
+  },
+}

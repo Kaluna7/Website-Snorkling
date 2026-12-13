@@ -54,6 +54,15 @@ src/
   styles/global.css       design tokens and shared classes
 ```
 
+## Deploy (Cloudflare)
+
+The site is static, so Cloudflare only needs the built folder.
+
+- `wrangler.jsonc` tells Wrangler to serve `./dist` as static assets, so the deploy command `npx wrangler deploy` works after `npm run build`.
+- Cloudflare build settings: build command `npm run build`, deploy command `npx wrangler deploy`, root directory `/` (leave the output directory empty when the Worker reads `assets.directory` from the config file).
+- If the project is on Cloudflare Pages instead of Workers: leave the deploy command empty and set the output directory to `dist`.
+- Locally: `npm run deploy` builds and uploads. The Worker name is `snorkeling-lokal-amed`; attach the custom domain in the Cloudflare dashboard (Workers → the Worker → Settings → Domains & Routes).
+
 ## Notes
 
 - Images are WebP with generated widths, lazily loaded below the fold.

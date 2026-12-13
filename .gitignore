@@ -24,6 +24,8 @@ Thumbs.db
 
 # local tooling
 .grape/
+.wrangler/
+.dev.vars
 
 # original photo dump, not used by the build (the optimized copies live in src/assets/photos)
 Darles pic/

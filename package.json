@@ -7,7 +7,9 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "deploy": "astro build && npx --yes wrangler deploy",
+    "cf:dev": "npx --yes wrangler dev"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.10",

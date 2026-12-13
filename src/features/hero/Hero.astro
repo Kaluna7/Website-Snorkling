@@ -1,0 +1,173 @@
+---
+import { Image } from 'astro:assets';
+import { photos, site, waLink, waMessages } from '@/lib/site';
+
+const facts = [
+  'Private jukung boat',
+  'Local snorkeling guide',
+  'Gear included',
+  'Photos & video',
+];
+---
+
+<section
+  class="relative isolate flex min-h-[92svh] flex-col justify-end overflow-hidden bg-abyss text-salt md:min-h-[100svh]"
+>
+  <div class="absolute inset-0 -z-10 overflow-hidden">
+    <Image
+      src={photos.fishStorm}
+      alt="A huge school of fish drifting over the coral reef in Amed, Bali"
+      widths={[720, 1080, 1440, 1920]}
+      sizes="100vw"
+      loading="eager"
+      fetchpriority="high"
+      class="hero-media size-full object-cover object-[50%_45%]"
+    />
+    <div
+      class="absolute inset-0 bg-linear-to-t from-abyss via-abyss/45 to-abyss/25"
+      aria-hidden="true"
+    >
+    </div>
+    <div
+      class="absolute inset-x-0 top-0 h-40 bg-linear-to-b from-abyss/70 to-transparent"
+      aria-hidden="true"
+    >
+    </div>
+    <div class="grain absolute inset-0" aria-hidden="true"></div>
+  </div>
+
+  <div class="wrap relative pb-14 pt-28 md:pb-16 md:pt-32">
+    <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_17rem] lg:items-end">
+      <div class="hero-in">
+        <p class="flex items-center gap-3 text-[0.8rem] font-medium uppercase tracking-[0.2em] text-reef-soft">
+          <span class="h-px w-8 bg-signal"></span>
+          Private trips · Amed, East Bali
+        </p>
+
+        <h1
+          class="mt-5 font-display text-[clamp(2.9rem,7.9vw,6.4rem)] font-extrabold uppercase leading-[0.86] tracking-[-0.015em]"
+        >
+          Discover Amed’s<br class="hidden sm:block" /> underwater beauty
+        </h1>
+
+        <p class="mt-6 max-w-xl text-[1.05rem] leading-relaxed text-salt/80 md:text-[1.15rem]">
+          Experience the beauty of Amed, Bali, with a private traditional jukung boat, local snorkeling
+          guide, and unforgettable underwater adventures.
+        </p>
+
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+          <a
+            href={waLink(waMessages.general)}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex h-14 w-full items-center justify-center gap-2.5 rounded-full bg-signal px-7 text-[1rem] font-semibold text-white transition-colors hover:bg-signal-dark sm:w-auto"
+          >
+            <svg viewBox="0 0 24 24" class="size-5" fill="currentColor" aria-hidden="true">
+              <path
+                d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.42 1.27 4.86L2 22l5.31-1.32a9.9 9.9 0 0 0 4.73 1.2c5.5 0 9.96-4.46 9.96-9.96S17.54 2 12.04 2Zm5.8 14.06c-.24.68-1.4 1.3-1.93 1.35-.53.05-1.02.24-3.44-.72-2.92-1.15-4.75-4.2-4.9-4.4-.14-.2-1.16-1.55-1.16-2.96 0-1.4.73-2.09 1-2.38.26-.29.57-.36.76-.36.19 0 .38 0 .55.01.17.01.41-.07.64.48.24.58.8 1.95.87 2.09.07.14.11.31.02.5-.1.19-.15.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.29-.12.58.17.29.75 1.23 1.6 1.99 1.1.98 2.02 1.28 2.31 1.42.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.38-.24.64-.14.26.09 1.63.77 1.91.91.29.14.48.22.55.34.07.12.07.7-.17 1.38Z"
+              />
+            </svg>
+            Book via WhatsApp
+          </a>
+          <a
+            href="#routes"
+            class="inline-flex h-14 w-full items-center justify-center gap-2 rounded-full border border-white/30 bg-white/[0.06] px-6 text-[1rem] font-medium text-salt backdrop-blur-md transition-colors hover:border-white/60 hover:bg-white/15 sm:w-auto"
+          >
+            See the two routes
+            <svg viewBox="0 0 20 20" class="size-4" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <path d="M10 4v11M5.5 10.5 10 15l4.5-4.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <figure
+        class="hero-in relative hidden overflow-hidden rounded-panel ring-1 ring-white/25 lg:block"
+        style="animation-delay: 220ms"
+      >
+        <Image
+          src={photos.sunsetJukung}
+          alt="Traditional jukung boats on the water at Amed with Mount Agung at sunset"
+          widths={[280, 420]}
+          sizes="304px"
+          loading="lazy"
+          class="h-60 w-full object-cover"
+        />
+        <figcaption
+          class="absolute inset-x-0 bottom-0 bg-linear-to-t from-abyss/90 to-transparent px-4 pb-3 pt-10 text-[0.82rem] leading-snug text-salt/85"
+        >
+          Jukung boats at the waterline, Amed
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="wrap relative">
+    <ul
+      class="grid grid-cols-2 gap-x-6 gap-y-4 border-t border-white/15 py-6 text-[0.9rem] text-salt/80 sm:grid-cols-4 md:text-[0.95rem]"
+    >
+      {
+        facts.map((fact) => (
+          <li class="flex items-start gap-2.5 sm:items-center">
+            <svg viewBox="0 0 16 16" class="mt-0.5 size-4 shrink-0 text-reef-soft sm:mt-0" fill="none" aria-hidden="true">
+              <path d="M3 8.6 6.2 12 13 4.6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            {fact}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <div class="relative -mb-px h-10 md:h-14" aria-hidden="true">
+    <svg
+      viewBox="0 0 1440 60"
+      preserveAspectRatio="none"
+      class="absolute inset-x-0 bottom-0 h-full w-full text-salt"
+    >
+      <path
+        fill="currentColor"
+        d="M0 34c120-14 240-20 360-14s240 20 360 22 240-8 360-14 240-10 360 2v30H0z"
+      ></path>
+    </svg>
+  </div>
+
+  <p class="sr-only">{site.name} — {site.tagline}</p>
+</section>
+
+<style>
+  .hero-media {
+    animation: hero-drift 26s ease-in-out infinite alternate;
+  }
+
+  .hero-in {
+    animation: hero-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  @keyframes hero-drift {
+    from {
+      transform: scale(1.02) translate3d(0, 0, 0);
+    }
+    to {
+      transform: scale(1.1) translate3d(-1.5%, -1%, 0);
+    }
+  }
+
+  @keyframes hero-in {
+    from {
+      opacity: 0;
+      transform: translateY(22px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-media,
+    .hero-in {
+      animation: none;
+    }
+  }
+</style>

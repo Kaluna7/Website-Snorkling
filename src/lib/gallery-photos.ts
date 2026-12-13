@@ -1,0 +1,30 @@
+import { getImage } from 'astro:assets';
+import { gallery, photos } from '@/lib/site';
+
+export type GalleryPhoto = {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+};
+
+export async function galleryPhotos(): Promise<GalleryPhoto[]> {
+  return Promise.all(
+    gallery.map(async (item) => {
+      const image = photos[item.image];
+      const optimized = await getImage({
+        src: image,
+        width: Math.min(1600, image.width),
+        format: 'webp',
+        quality: 78,
+      });
+
+      return {
+        src: optimized.src,
+        width: optimized.attributes.width ?? image.width,
+        height: optimized.attributes.height ?? image.height,
+        alt: item.alt,
+      };
+    }),
+  );
+}

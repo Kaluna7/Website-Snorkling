@@ -1,0 +1,61 @@
+# Snorkeling Lokal Amed
+
+One page website for a locally operated snorkeling, sailing and fishing business in Amed, East Bali.
+Astro 5 + React islands + Tailwind CSS 4 + shadcn/Radix primitives.
+
+## Before publishing
+
+Everything the site cannot invent lives in `src/lib/site.ts`:
+
+- `site.whatsappNumber` — the business WhatsApp number in international format (country code, no `+`, no spaces): currently `6285738896378`. Every WhatsApp button on the page reads from it. `site.whatsappDisplay` is the same number shown as text in the booking section and footer (`+62 857-3889-6378`), so change both together.
+- `waMessages` — the message that is pre-filled in WhatsApp for each booking button. Adjust the wording if you want a different tone.
+- `routes`, `trips`, `gallery`, `faq`, `nav` — the copy and photo order for each section.
+- The canonical URL and social preview come from `site` in `astro.config.mjs` (`https://snorkelinglokalamed.com`). Change it if the site is deployed on another domain.
+
+Photos live in `src/assets/photos` (`p01.jpg` … `p18.jpg`) and are mapped to names in `src/lib/images.ts`.
+The original `Darles pic` folder in the project root is not used by the build and can be deleted.
+
+The logo comes from the delivered artwork and is pre-cropped into `public`: `logo.png` (header and footer badge),
+`favicon.png` (96 px tab icon), `icon-192.png` / `icon-512.png` (installed app icons, listed in `site.webmanifest`)
+and `apple-touch-icon.png` (180 px, opaque for iOS). Replace all of them together if the logo changes.
+
+## Commands
+
+```bash
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # static output in dist/
+npm run preview  # serve the built site
+```
+
+Deploy the `dist` folder to any static host (Netlify, Vercel, Cloudflare Pages, nginx).
+
+## Layout
+
+```
+src/
+  assets/photos/          photos from the source folder, optimized at build time
+  components/ui/          shadcn/Radix base primitives (button)
+  features/
+    hero/                 opening scene and facts bar
+    proof/                three-photo strip of statues, turtles, reef
+    routes/               Option 1 and Option 2 cards
+    includes/             what is on board
+    trips/                sailing and fishing cards
+    gallery/              masonry grid + Radix lightbox island
+    about/                about section
+    faq/                  accordion island
+    booking/              availability and price band
+    site/                 header, footer, mobile book bar, jukung mark
+  layouts/BaseLayout.astro  head, metadata, JSON-LD, header/footer shell
+  lib/                    site content, image map, helpers
+  pages/index.astro       the single page
+  pages/404.astro         not found page
+  styles/global.css       design tokens and shared classes
+```
+
+## Notes
+
+- Images are WebP with generated widths, lazily loaded below the fold.
+- All motion is CSS and respects `prefers-reduced-motion`.
+- The gallery lightbox is the only client island besides the FAQ accordion.

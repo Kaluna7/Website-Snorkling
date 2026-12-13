@@ -1,0 +1,72 @@
+---
+import { Image } from 'astro:assets';
+import { photos, trips, waLink } from '@/lib/site';
+---
+
+<section id="trips" class="scroll-mt-20 bg-salt py-20 md:py-28">
+  <div class="wrap">
+    <header class="reveal flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+      <div>
+        <p class="flex items-center gap-3 text-[0.78rem] font-semibold uppercase tracking-[0.2em] text-ink-faint">
+          <span class="h-px w-8 bg-signal"></span>
+          More time on the water
+        </p>
+        <h2
+          class="mt-4 font-display text-[clamp(2.5rem,6vw,4.6rem)] font-extrabold uppercase leading-[0.9] tracking-[-0.015em] text-ink"
+        >
+          Sail &amp; fish<br /> with us
+        </h2>
+      </div>
+      <p class="max-w-sm text-[1.02rem] leading-relaxed text-ink-soft">
+        The same boat, the same crew, a different way to spend the day on the water.
+      </p>
+    </header>
+
+    <div class="mt-10 grid gap-4 md:mt-14 md:grid-cols-2 md:gap-6">
+      {
+        trips.map((trip, index) => (
+          <article
+            class="reveal group relative flex min-h-[30rem] flex-col justify-end overflow-hidden rounded-panel bg-abyss md:min-h-[34rem]"
+            style={`transition-delay:${index * 110}ms`}
+          >
+            <Image
+              src={photos[trip.image]}
+              alt={trip.imageAlt}
+              widths={[520, 760, 1000]}
+              sizes="(min-width: 768px) 46vw, 92vw"
+              loading="lazy"
+              class="absolute inset-0 -z-10 size-full object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] group-hover:scale-[1.04]"
+            />
+            <div
+              class="absolute inset-0 -z-10 bg-linear-to-t from-abyss via-abyss/65 to-abyss/10"
+              aria-hidden="true"
+            >
+            </div>
+
+            <div class="p-6 text-salt md:p-8">
+              <p class="flex items-center gap-2.5 text-[0.76rem] font-semibold uppercase tracking-[0.18em] text-reef-soft">
+                <span class="h-px w-6 bg-signal"></span>
+                {trip.kicker}
+              </p>
+              <h3 class="mt-3 font-display text-[clamp(1.8rem,3.4vw,2.5rem)] font-bold uppercase leading-[0.95]">
+                {trip.title}
+              </h3>
+              <p class="mt-3 max-w-md text-[0.98rem] leading-relaxed text-salt/75">{trip.copy}</p>
+              <a
+                href={waLink(trip.message)}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mt-6 inline-flex h-12 items-center gap-2 rounded-full border border-white/35 bg-white/10 px-5 text-[0.95rem] font-semibold text-salt backdrop-blur-md transition-colors hover:border-white/70 hover:bg-white/20"
+              >
+                {trip.cta}
+                <svg viewBox="0 0 20 20" class="size-4" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M4 10h11M11 5.5 15.5 10 11 14.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

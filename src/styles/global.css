@@ -1,0 +1,196 @@
+@import 'tailwindcss';
+
+/* ---------------------------------------------------------------------------
+   Design tokens — "Jukung & tide line"
+   Light ground = sea salt, ink = deep water, accent = jukung orange.
+   Every colour comes from the place: black sand, jukung paint, reef water.
+--------------------------------------------------------------------------- */
+@theme {
+  --color-salt: oklch(0.975 0.008 192);
+  --color-shell: oklch(0.952 0.012 192);
+  --color-line: oklch(0.885 0.014 198);
+  --color-line-soft: oklch(0.93 0.01 198);
+
+  --color-ink: oklch(0.235 0.037 218);
+  --color-ink-soft: oklch(0.46 0.03 212);
+  --color-ink-faint: oklch(0.62 0.024 210);
+
+  --color-abyss: oklch(0.205 0.045 222);
+  --color-abyss-raise: oklch(0.265 0.05 220);
+  --color-abyss-line: oklch(0.34 0.045 218);
+
+  --color-reef: oklch(0.6 0.105 205);
+  --color-reef-soft: oklch(0.87 0.045 200);
+  --color-reef-deep: oklch(0.45 0.08 205);
+
+  --color-signal: oklch(0.545 0.165 40);
+  --color-signal-dark: oklch(0.44 0.14 40);
+  --color-signal-soft: oklch(0.93 0.04 45);
+
+  /* WhatsApp affordance: deep enough for a white glyph to stay legible */
+  --color-wa: oklch(0.5 0.115 164);
+  --color-wa-deep: oklch(0.42 0.1 164);
+
+  --font-display: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
+  --font-sans: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif;
+
+  --radius-panel: 1.25rem;
+  --radius-inner: 0.75rem;
+
+  --shadow-lift: 0 1px 2px oklch(0.24 0.04 218 / 0.06), 0 18px 40px -24px oklch(0.24 0.04 218 / 0.35);
+  --shadow-float: 0 2px 6px oklch(0.2 0.04 220 / 0.1), 0 26px 60px -30px oklch(0.2 0.04 220 / 0.5);
+
+  --ease-out-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-salt);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-signal);
+    color: oklch(0.99 0 0);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  img {
+    color: transparent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Page gutter: one ruler for every section */
+  .wrap {
+    width: 100%;
+    max-width: 78rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .wrap {
+      padding-inline: 2rem;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .wrap {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  /* Fine grain from the black sand — used on photographic grounds */
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.35;
+    mix-blend-mode: soft-light;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  }
+
+  /* Content is visible by default; the entrance only animates where the browser
+     supports scroll-driven animation, so a slow or blocked script can never hide the page. */
+  .reveal {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .reveal {
+        animation: reveal-in linear both;
+        animation-timeline: view();
+        animation-range: entry 4% cover 26%;
+      }
+    }
+  }
+}
+
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+
+@keyframes accordion-down {
+  from {
+    height: 0;
+    opacity: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+    opacity: 1;
+  }
+}
+
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+    opacity: 1;
+  }
+  to {
+    height: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

@@ -1,0 +1,97 @@
+---
+import { nav, routes, site, waLink, waMessages } from '@/lib/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="relative overflow-hidden bg-abyss text-salt">
+  <div
+    class="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-reef/60 to-transparent"
+  >
+  </div>
+
+  <div class="wrap relative py-16 md:py-20">
+    <div class="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr] md:gap-10">
+      <div>
+        <div class="flex items-center gap-3">
+          <img src="/logo.png" alt="" width="256" height="256" class="size-11 shrink-0 rounded-full" />
+          <span class="font-display text-2xl font-bold uppercase tracking-[0.06em]">
+            Snorkeling Lokal Amed
+          </span>
+        </div>
+        <p class="mt-5 max-w-sm text-[1.02rem] text-salt/70">
+          Locally operated ocean trips from Amed, East Bali. Private jukung boat, local guide, and the
+          reef we grew up on.
+        </p>
+        <a
+          href={waLink(waMessages.general)}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-7 inline-flex h-12 items-center gap-2 rounded-full bg-signal px-6 font-semibold text-white transition-colors hover:bg-signal-dark"
+        >
+          Book via WhatsApp
+          <svg viewBox="0 0 20 20" class="size-4" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M4 10h11M11 5.5 15.5 10 11 14.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+
+        <p class="mt-4 text-[0.95rem] text-salt/60">
+          WhatsApp{' '}
+          <a
+            href={waLink(waMessages.general)}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-semibold text-salt tabular-nums underline decoration-white/25 underline-offset-4 transition-colors hover:decoration-white/70">
+            {site.whatsappDisplay}
+          </a>
+        </p>
+      </div>
+
+      <div>
+        <h2 class="text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-salt/50">Trips</h2>
+        <ul class="mt-4 space-y-3 text-[1rem]">
+          {
+            routes.map((route) => (
+              <li>
+                <a href={`#route-${route.id}`} class="text-salt/80 transition-colors hover:text-white">
+                  Route {route.option} — {route.spots[0]}
+                </a>
+              </li>
+            ))
+          }
+          <li>
+            <a href="#trips" class="text-salt/80 transition-colors hover:text-white">Sailing trip</a>
+          </li>
+          <li>
+            <a href="#trips" class="text-salt/80 transition-colors hover:text-white">Fishing trip</a>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-salt/50">Info</h2>
+        <ul class="mt-4 space-y-3 text-[1rem]">
+          {
+            nav.map((item) => (
+              <li>
+                <a href={item.href} class="text-salt/80 transition-colors hover:text-white">
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="mt-6 text-[0.9rem] leading-relaxed text-salt/50">
+          Snorkeling spots may vary depending on sea conditions.
+        </p>
+      </div>
+    </div>
+
+    <div
+      class="mt-14 flex flex-col gap-3 border-t border-white/10 pt-6 text-[0.85rem] text-salt/45 sm:flex-row sm:items-center sm:justify-between"
+    >
+      <p>© {year} {site.name}. Amed, East Bali, Indonesia.</p>
+      <p>Explore with locals. Experience Amed.</p>
+    </div>
+  </div>
+</footer>

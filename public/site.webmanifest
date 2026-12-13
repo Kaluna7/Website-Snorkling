@@ -1,0 +1,13 @@
+{
+  "name": "Snorkeling Lokal Amed",
+  "short_name": "Amed Snorkeling",
+  "description": "Private snorkeling, sailing and fishing trips from Amed, East Bali.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0d2a33",
+  "theme_color": "#0d2a33",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

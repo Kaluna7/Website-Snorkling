@@ -1,0 +1,67 @@
+---
+import { Image } from 'astro:assets';
+import { photos } from '@/lib/site';
+
+const moments = [
+  {
+    image: photos.temple,
+    alt: 'Underwater temple statues on the sea floor in Amed',
+    label: 'Underwater statues',
+    size: 'col-span-2 h-[18rem] md:col-span-1 md:h-[27rem]',
+  },
+  {
+    image: photos.turtleSwim,
+    alt: 'A snorkeler swimming above a sea turtle',
+    label: 'Sea turtles',
+    size: 'h-[13rem] md:h-[21rem] md:mt-14',
+  },
+  {
+    image: photos.reefTop,
+    alt: 'Sunlit coral reef with a cloud of fish',
+    label: 'Living reef',
+    size: 'h-[13rem] md:h-[16rem] md:mt-28',
+  },
+];
+---
+
+<section class="relative bg-salt pb-6 pt-14 md:pb-10 md:pt-20">
+  <div class="wrap">
+    <div class="grid gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
+      <p
+        class="reveal max-w-2xl font-display text-[clamp(1.6rem,3.4vw,2.5rem)] font-semibold uppercase leading-[1.05] tracking-[-0.01em] text-ink"
+      >
+        Coral reefs, tropical fish and the spots the local boats know best.
+      </p>
+      <p class="reveal max-w-xs text-[0.95rem] leading-relaxed text-ink-soft">
+        Explore beautiful coral reefs, tropical fish, and unique snorkeling spots with our local team.
+      </p>
+    </div>
+
+    <ul class="mt-10 grid grid-cols-2 gap-3 sm:gap-4 md:mt-14 md:grid-cols-3 md:gap-5">
+      {
+        moments.map((moment, index) => (
+          <li
+            class:list={[
+              'reveal group relative overflow-hidden rounded-panel bg-abyss',
+              moment.size,
+            ]}
+            style={`transition-delay:${index * 90}ms`}
+          >
+            <Image
+              src={moment.image}
+              alt={moment.alt}
+              widths={[420, 680, 900]}
+              sizes="(min-width: 768px) 33vw, 50vw"
+              class="size-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] group-hover:scale-[1.04]"
+            />
+            <span
+              class="absolute inset-x-0 bottom-0 bg-linear-to-t from-abyss/85 to-transparent px-4 pb-3 pt-12 text-[0.82rem] font-medium text-salt"
+            >
+              {moment.label}
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

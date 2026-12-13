@@ -1,0 +1,77 @@
+---
+import { Image } from 'astro:assets';
+import GalleryViewer from '@/features/gallery/GalleryViewer';
+import { galleryPhotos } from '@/lib/gallery-photos';
+import { gallery, photos } from '@/lib/site';
+
+const items = await galleryPhotos();
+---
+
+<section id="gallery" class="scroll-mt-20 bg-shell py-20 md:py-28">
+  <div class="wrap">
+    <header class="reveal flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+      <div>
+        <p class="flex items-center gap-3 text-[0.78rem] font-semibold uppercase tracking-[0.2em] text-ink-faint">
+          <span class="h-px w-8 bg-signal"></span>
+          From our trips
+        </p>
+        <h2
+          class="mt-4 font-display text-[clamp(2.5rem,6vw,4.6rem)] font-extrabold uppercase leading-[0.9] tracking-[-0.015em] text-ink"
+        >
+          In the water
+        </h2>
+      </div>
+      <p class="max-w-sm text-[1.02rem] leading-relaxed text-ink-soft">
+        A few frames from the reef, the wreck and the boat. Every trip is photographed for you.
+      </p>
+    </header>
+
+    <ul class="mt-10 columns-2 gap-3 md:mt-14 md:columns-3 md:gap-4 lg:columns-4 [&>li]:mb-3 md:[&>li]:mb-4">
+      {
+        gallery.map((item, index) => (
+          <li class="break-inside-avoid">
+            <button
+              type="button"
+              data-gallery-index={index}
+              class="group relative block w-full overflow-hidden rounded-inner bg-abyss text-left"
+              aria-label={`Open photo: ${item.alt}`}
+            >
+              <Image
+                src={photos[item.image]}
+                alt={item.alt}
+                widths={[320, 480, 700]}
+                sizes="(min-width: 1024px) 24vw, (min-width: 768px) 31vw, 47vw"
+                loading="lazy"
+                class="w-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] group-hover:scale-[1.05]"
+              />
+              <span
+                class="pointer-events-none absolute inset-0 bg-abyss/0 transition-colors duration-300 group-hover:bg-abyss/20"
+              />
+              <span
+                class="pointer-events-none absolute right-3 top-3 grid size-9 translate-y-1 place-items-center rounded-full bg-salt/90 text-ink opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100"
+              >
+                <svg viewBox="0 0 20 20" class="size-4" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <path d="M11.5 4.5H15.5V8.5M15.5 4.5 11 9M8.5 15.5H4.5V11.5M4.5 15.5 9 11" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+            </button>
+          </li>
+        ))
+      }
+    </ul>
+
+    <GalleryViewer client:idle photos={items} />
+  </div>
+</section>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-gallery-index]');
+
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      const index = Number(button.dataset.galleryIndex);
+      if (Number.isNaN(index)) return;
+      window.dispatchEvent(new CustomEvent('amed:gallery-open', { detail: index }));
+    });
+  }
+</script>

@@ -100,8 +100,8 @@ export const trips: Trip[] = [
     title: 'A local fishing experience',
     copy:
       'Join our local team for a traditional fishing experience in the beautiful waters of Amed, Bali.',
-    image: 'boatGroup',
-    imageAlt: 'Guests aboard a traditional jukung boat on the water in Amed',
+    image: 'catchSmall',
+    imageAlt: 'A guest holding a freshly caught tuna beside the jukung boat in Amed',
     message: waMessages.fishing,
     cta: 'Book the fishing trip',
   },

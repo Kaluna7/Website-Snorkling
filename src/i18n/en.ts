@@ -1,0 +1,248 @@
+import type { Dict } from '@/i18n/types';
+
+const en: Dict = {
+  meta: {
+    htmlLang: 'en',
+    ogLocale: 'en_US',
+    title: 'Snorkeling Lokal Amed — private snorkeling trips in Amed, Bali',
+    description:
+      'Private snorkeling trips in Amed, East Bali. Traditional jukung boat, local guide, equipment and photos included. Two routes across the underwater temple, Turtle Point, the Japanese shipwreck and Lipah reef.',
+    socialAlt: 'Sunlit coral reef in the shallows of Amed, Bali',
+    notFoundTitle: 'Page not found — Snorkeling Lokal Amed',
+    notFoundDescription:
+      'This page is not on the map. Head back to the reef, or message us on WhatsApp to plan a trip in Amed.',
+    touristType: 'Snorkelling, sailing and fishing trips',
+  },
+  ui: {
+    skip: 'Skip to content',
+    homeLabel: 'Snorkeling Lokal Amed — home',
+    place: 'Amed · East Bali',
+    sectionsLabel: 'Sections',
+    openMenu: 'Open menu',
+    closeMenu: 'Close menu',
+    menuBlurb: 'Private snorkeling, sailing and fishing trips from Amed, East Bali.',
+    bookWhatsapp: 'Book via WhatsApp',
+    whatsapp: 'WhatsApp',
+    language: 'Language',
+    closeGallery: 'Close gallery',
+    previousPhoto: 'Previous photo',
+    nextPhoto: 'Next photo',
+    openPhoto: (alt) => `Open photo: ${alt}`,
+    photoCounter: 'Photo {n} of {total}',
+  },
+  nav: [
+    { label: 'Routes', href: '#routes' },
+    { label: 'Trips', href: '#trips' },
+    { label: 'Gallery', href: '#gallery' },
+    { label: 'About', href: '#about' },
+    { label: 'Questions', href: '#questions' },
+  ],
+  wa: {
+    general:
+      'Hi Snorkeling Lokal Amed, I found your website and would like to know the availability and price for a trip.',
+    route: (option, spots) =>
+      `Hi Snorkeling Lokal Amed, I would like to book the private snorkeling trip — Option ${option} (${spots}). Could you tell me the availability and price?`,
+    sailing:
+      'Hi Snorkeling Lokal Amed, I would like to book the sailing trip. Could you tell me the availability and price?',
+    fishing:
+      'Hi Snorkeling Lokal Amed, I would like to book the fishing trip. Could you tell me the availability and price?',
+  },
+  hero: {
+    kicker: 'Private trips · Amed, East Bali',
+    titleLead: 'Discover Amed’s',
+    phrases: [
+      'underwater beauty',
+      'coral gardens',
+      'turtle point',
+      'sunken statues',
+      'jukung mornings',
+      'reef drop-offs',
+    ],
+    copy: 'Experience the beauty of Amed, Bali, with a private traditional jukung boat, local snorkeling guide, and unforgettable underwater adventures.',
+    ctaBook: 'Book via WhatsApp',
+    ctaRoutes: 'See the two routes',
+    caption: 'Jukung boats at the waterline, Amed',
+    facts: ['Private jukung boat', 'Local snorkeling guide', 'Gear included', 'Photos & video'],
+  },
+  proof: {
+    lead: 'Coral reefs, tropical fish and the spots the local boats know best.',
+    copy: 'Explore beautiful coral reefs, tropical fish, and unique snorkeling spots with our local team.',
+    moments: [
+      {
+        image: 'temple',
+        alt: 'Underwater temple statues on the sea floor in Amed',
+        label: 'Underwater statues',
+        size: 'col-span-2 h-[18rem] md:col-span-1 md:h-[27rem]',
+      },
+      {
+        image: 'turtleSwim',
+        alt: 'A snorkeler swimming above a sea turtle',
+        label: 'Sea turtles',
+        size: 'h-[13rem] md:h-[21rem] md:mt-14',
+      },
+      {
+        image: 'reefTop',
+        alt: 'Sunlit coral reef with a cloud of fish',
+        label: 'Living reef',
+        size: 'h-[13rem] md:h-[16rem] md:mt-28',
+      },
+    ],
+  },
+  routes: {
+    kicker: 'Private snorkeling trip',
+    titleLead: 'Choose your',
+    titleTail: 'route',
+    copy: 'Two routes, one private jukung boat and a local guide who knows these reefs. Pick the water that calls you — both leave from Amed with everything you need on board.',
+    option: (n) => `Option ${n}`,
+    cta: 'Check availability & price',
+    items: [
+      {
+        id: 'temple',
+        option: '1',
+        title: 'Underwater Temple, Turtle Point & Coral Reef',
+        blurb:
+          'Explore three beautiful snorkeling spots featuring underwater statues, sea turtles, and colorful coral reefs.',
+        spots: ['Underwater Temple', 'Turtle Point', 'Coral Reef'],
+        image: 'temple',
+        imageAlt: 'The underwater temple statues of Amed seen through clear blue water',
+        highlights: ['Underwater statues', 'Sea turtles', 'Coral reef'],
+      },
+      {
+        id: 'shipwreck',
+        option: '2',
+        title: 'Japanese Shipwreck, Leandi Coral Garden & Lipah Coral Reef',
+        blurb:
+          'Discover Amed’s underwater shipwreck, vibrant coral gardens, and beautiful marine life.',
+        spots: ['Japanese Shipwreck', 'Leandi Coral Garden', 'Lipah Coral Reef'],
+        image: 'softCoral',
+        imageAlt: 'Orange soft coral and reef fish on a coral bommie in Amed',
+        highlights: ['Shipwreck', 'Coral gardens', 'Marine life'],
+      },
+    ],
+  },
+  includes: {
+    kicker: 'On board',
+    title: 'Trip includes',
+    copy: 'Everything you need for a morning on the water. Bring a towel, sunscreen and a sense of adventure — we take care of the rest.',
+    note: 'Snorkeling spots may vary depending on sea conditions. Your guide picks the calmest water on the day.',
+    items: [
+      'Private traditional jukung boat',
+      'Local snorkeling guide',
+      'Complete snorkeling equipment',
+      'Photo & video documentation',
+      'Mineral water',
+    ],
+  },
+  trips: {
+    kicker: 'More time on the water',
+    titleLead: 'Sail & fish',
+    titleTail: 'with us',
+    copy: 'The same boat, the same crew, a different way to spend the day on the water.',
+    items: [
+      {
+        id: 'sailing',
+        kicker: 'Sailing trip',
+        title: 'Experience Amed from the ocean',
+        copy: 'Enjoy Amed’s beautiful coastline, ocean breeze, and stunning views aboard a traditional local jukung boat.',
+        image: 'sunsetJukung',
+        imageAlt: 'Traditional jukung boats on the water at Amed with Mount Agung behind',
+        cta: 'Book the sailing trip',
+      },
+      {
+        id: 'fishing',
+        kicker: 'Fishing trip',
+        title: 'A local fishing experience',
+        copy: 'Join our local team for a traditional fishing experience in the beautiful waters of Amed, Bali.',
+        image: 'catchSmall',
+        imageAlt: 'A guest holding a freshly caught tuna beside the jukung boat in Amed',
+        cta: 'Book the fishing trip',
+      },
+    ],
+  },
+  gallery: {
+    kicker: 'From our trips',
+    title: 'In the water',
+    copy: 'A few frames from the reef, the wreck and the boat. Every trip is photographed for you.',
+    items: [
+      { image: 'turtleSwim', alt: 'A snorkeler swimming above a green sea turtle in Amed' },
+      { image: 'reefTop', alt: 'Sunlit coral reef covered in fish in the shallows of Amed' },
+      { image: 'pinkCoral', alt: 'Pink soft coral beside a snorkeler in blue water' },
+      { image: 'fishCrowd', alt: 'A snorkeler surrounded by butterflyfish over a coral reef' },
+      { image: 'temple', alt: 'Underwater temple statues on the sandy bottom' },
+      { image: 'reefWall', alt: 'A coral wall seen from below with fish in the blue water' },
+      { image: 'fishStorm', alt: 'A huge school of fish moving over the reef' },
+      { image: 'coralGarden', alt: 'A coral garden rising from the sea floor' },
+      { image: 'turtleClose', alt: 'A sea turtle close to the camera with a snorkeler above' },
+      { image: 'beachGroup', alt: 'Guests in life jackets on the beach at Amed before departure' },
+      { image: 'boatGroup', alt: 'Guests smiling aboard a jukung boat on the water' },
+      { image: 'sunsetJukung', alt: 'Jukung boats at sunset with Mount Agung in the distance' },
+    ],
+  },
+  about: {
+    kicker: 'About us',
+    titleLead: 'Explore Amed',
+    titleTail: 'with locals',
+    copy: 'Snorkeling Lokal Amed is a locally operated ocean experience business dedicated to sharing the beauty of Amed’s underwater world and coastline with travelers from around the globe.',
+    punchLead: 'Explore with locals.',
+    punchTail: 'Experience Amed.',
+    cta: 'Talk to us on WhatsApp',
+    photoAlt: 'Guests in life jackets on the beach at Amed before departing with the jukung boat',
+    polaroidAlt: 'Guests aboard a traditional jukung boat on the water in Amed',
+  },
+  faq: {
+    kicker: 'Questions',
+    titleLead: 'Good',
+    titleTail: 'to know',
+    copy: 'Four things people ask before booking. Anything else, just message us — a local answers.',
+    cta: 'Ask us on WhatsApp',
+    items: [
+      {
+        q: 'Which route should I choose?',
+        a: 'Option 1 combines the underwater statues of the temple with Turtle Point and a coral reef. Option 2 takes you to the Japanese shipwreck, Leandi Coral Garden and Lipah reef. If you are not sure, tell us on WhatsApp what you would most like to see and we will suggest the route that fits your day.',
+      },
+      {
+        q: 'What is included in the trip?',
+        a: 'A private traditional jukung boat, a local snorkeling guide, complete snorkeling equipment, photo and video documentation, and mineral water.',
+      },
+      {
+        q: 'Do the snorkeling spots ever change?',
+        a: 'Yes. Snorkeling spots may vary depending on sea conditions. Your local guide chooses the calmest and clearest water on the day so the trip stays comfortable and safe.',
+      },
+      {
+        q: 'How do I check availability and prices?',
+        a: 'Send us a WhatsApp message with your preferred date and the number of people in your group. We reply with availability and the price for your trip.',
+      },
+    ],
+  },
+  booking: {
+    kicker: 'Next step',
+    titleLead: 'Check availability',
+    titleTail: '& prices',
+    copy: 'Send us your date and how many of you are coming. We reply with availability and the price for your trip — no deposit page, no forms.',
+    cta: 'Book via WhatsApp',
+    compare: 'Compare the two routes',
+    orMessage: 'Or message us directly on',
+  },
+  footer: {
+    blurb:
+      'Locally operated ocean trips from Amed, East Bali. Private jukung boat, local guide, and the reef we grew up on.',
+    tripsTitle: 'Trips',
+    infoTitle: 'Info',
+    routeLabel: (option, spot) => `Route ${option} — ${spot}`,
+    sailing: 'Sailing trip',
+    fishing: 'Fishing trip',
+    note: 'Snorkeling spots may vary depending on sea conditions.',
+    rights: (year) => `© ${year} Snorkeling Lokal Amed. Amed, East Bali, Indonesia.`,
+    punch: 'Explore with locals. Experience Amed.',
+  },
+  notFound: {
+    kicker: '404',
+    titleLead: 'Off the',
+    titleTail: 'chart',
+    copy: 'This page is not on our map. The reef still is. Head back to the start, or message us and we will point you to the right spot.',
+    home: 'Back to the reef',
+    ask: 'Ask on WhatsApp',
+  },
+};
+
+export default en;

@@ -1,14 +1,17 @@
 ---
 import { Image } from 'astro:assets';
 import TrackLine from '@/features/routes/TrackLine.astro';
-import { photos, waLink, waMessages, type SnorkelRoute } from '@/lib/site';
+import { photos, waLink } from '@/lib/site';
+import { content, langFromPath } from '@/i18n';
+import type { RouteCopy } from '@/i18n/types';
 
 interface Props {
-  route: SnorkelRoute;
+  route: RouteCopy;
   reverse?: boolean;
 }
 
 const { route, reverse = false } = Astro.props;
+const c = content(langFromPath(Astro.url.pathname));
 ---
 
 <article
@@ -33,9 +36,8 @@ const { route, reverse = false } = Astro.props;
   <div>
     <p class="flex items-center gap-3 text-[0.76rem] font-semibold uppercase tracking-[0.2em] text-ink-faint">
       <span class="h-px w-7 bg-signal"></span>
-      Option {route.option}
-    </p>
-    <h3
+      {c.routes.option(route.option)}
+    </p>    <h3
       class="mt-3 font-display text-[clamp(1.85rem,3.9vw,2.85rem)] font-bold uppercase leading-[0.98] tracking-[-0.01em] text-ink"
     >
       {route.title}
@@ -55,12 +57,12 @@ const { route, reverse = false } = Astro.props;
     </ul>
 
     <a
-      href={waLink(waMessages.route(route.option, route.spots.join(', ')))}
+      href={waLink(c.wa.route(route.option, route.spots.join(', ')))}
       target="_blank"
       rel="noopener noreferrer"
       class="mt-8 inline-flex h-13 items-center gap-2 rounded-full bg-signal px-6 text-[0.98rem] font-semibold text-white transition-colors hover:bg-signal-dark"
     >
-      Check availability &amp; price
+      {c.routes.cta}
       <svg viewBox="0 0 20 20" class="size-4" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
         <path d="M4 10h11M11 5.5 15.5 10 11 14.5" stroke-linecap="round" stroke-linejoin="round" />
       </svg>

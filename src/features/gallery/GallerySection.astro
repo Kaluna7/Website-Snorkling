@@ -2,9 +2,18 @@
 import { Image } from 'astro:assets';
 import GalleryViewer from '@/features/gallery/GalleryViewer';
 import { galleryPhotos } from '@/lib/gallery-photos';
-import { gallery, photos } from '@/lib/site';
+import { photos } from '@/lib/site';
+import { content, langFromPath } from '@/i18n';
 
-const items = await galleryPhotos();
+const c = content(langFromPath(Astro.url.pathname));
+const gallery = c.gallery.items;
+const viewerLabels = {
+  close: c.ui.closeGallery,
+  previous: c.ui.previousPhoto,
+  next: c.ui.nextPhoto,
+  count: c.ui.photoCounter,
+};
+const items = await galleryPhotos(gallery);
 ---
 
 <section id="gallery" class="scroll-mt-20 bg-shell py-20 md:py-28">
@@ -13,16 +22,16 @@ const items = await galleryPhotos();
       <div>
         <p class="flex items-center gap-3 text-[0.78rem] font-semibold uppercase tracking-[0.2em] text-ink-faint">
           <span class="h-px w-8 bg-signal"></span>
-          From our trips
+          {c.gallery.kicker}
         </p>
         <h2
           class="mt-4 font-display text-[clamp(2.5rem,6vw,4.6rem)] font-extrabold uppercase leading-[0.9] tracking-[-0.015em] text-ink"
         >
-          In the water
+          {c.gallery.title}
         </h2>
       </div>
       <p class="max-w-sm text-[1.02rem] leading-relaxed text-ink-soft">
-        A few frames from the reef, the wreck and the boat. Every trip is photographed for you.
+        {c.gallery.copy}
       </p>
     </header>
 
@@ -34,7 +43,7 @@ const items = await galleryPhotos();
               type="button"
               data-gallery-index={index}
               class="group relative block w-full overflow-hidden rounded-inner bg-abyss text-left"
-              aria-label={`Open photo: ${item.alt}`}
+              aria-label={c.ui.openPhoto(item.alt)}
             >
               <Image
                 src={photos[item.image]}
@@ -60,7 +69,7 @@ const items = await galleryPhotos();
       }
     </ul>
 
-    <GalleryViewer client:idle photos={items} />
+    <GalleryViewer client:idle photos={items} labels={viewerLabels} />
   </div>
 </section>
 

@@ -1,6 +1,9 @@
 ---
 import RouteCard from '@/features/routes/RouteCard.astro';
-import { routes } from '@/lib/site';
+import { content, langFromPath } from '@/i18n';
+
+const c = content(langFromPath(Astro.url.pathname));
+const routes = c.routes;
 ---
 
 <section id="routes" class="scroll-mt-20 bg-shell py-20 md:py-28">
@@ -9,23 +12,22 @@ import { routes } from '@/lib/site';
       <div class="reveal">
         <p class="flex items-center gap-3 text-[0.78rem] font-semibold uppercase tracking-[0.2em] text-ink-faint">
           <span class="h-px w-8 bg-signal"></span>
-          Private snorkeling trip
+          {routes.kicker}
         </p>
         <h2
           class="mt-4 font-display text-[clamp(2.5rem,6vw,4.6rem)] font-extrabold uppercase leading-[0.9] tracking-[-0.015em] text-ink"
         >
-          Choose your<br /> route
+          {routes.titleLead}<br /> {routes.titleTail}
         </h2>
       </div>
       <p class="reveal text-[1.02rem] leading-relaxed text-ink-soft md:pb-2">
-        Two routes, one private jukung boat and a local guide who knows these reefs. Pick the water
-        that calls you — both leave from Amed with everything you need on board.
+        {routes.copy}
       </p>
     </header>
 
     <div class="relative mt-12 md:mt-16">
       <div class="space-y-16 md:space-y-24">
-        {routes.map((route, index) => <RouteCard route={route} reverse={index % 2 === 1} />)}
+        {routes.items.map((route, index) => <RouteCard route={route} reverse={index % 2 === 1} />)}
       </div>
     </div>
   </div>

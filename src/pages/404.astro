@@ -1,13 +1,15 @@
 ---
 import { Image } from 'astro:assets';
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { photos, waLink, waMessages } from '@/lib/site';
+import { photos, waLink } from '@/lib/site';
+import { content, homePath, langFromPath } from '@/i18n';
+
+const lang = langFromPath(Astro.url.pathname);
+const c = content(lang);
+const notFound = c.notFound;
 ---
 
-<BaseLayout
-  title="Page not found — Snorkeling Lokal Amed"
-  description="This page is not on the map. Head back to the reef, or message us on WhatsApp to plan a trip in Amed."
->
+<BaseLayout title={c.meta.notFoundTitle} description={c.meta.notFoundDescription}>
   <section
     class="relative isolate flex min-h-[80svh] items-center overflow-hidden bg-abyss text-salt"
   >
@@ -27,31 +29,30 @@ import { photos, waLink, waMessages } from '@/lib/site';
     <div class="wrap pb-24 pt-36 md:pt-44">
       <p class="flex items-center gap-3 text-[0.78rem] font-semibold uppercase tracking-[0.2em] text-reef-soft">
         <span class="h-px w-8 bg-signal"></span>
-        404
+        {notFound.kicker}
       </p>
       <h1
         class="mt-4 font-display text-[clamp(3.4rem,11vw,8rem)] font-extrabold uppercase leading-[0.85] tracking-[-0.02em]"
       >
-        Off the<br /> chart
+        {notFound.titleLead}<br /> {notFound.titleTail}
       </h1>
       <p class="mt-6 max-w-md text-[1.05rem] leading-relaxed text-salt/75">
-        This page is not on our map. The reef still is. Head back to the start, or message us and we
-        will point you to the right spot.
+        {notFound.copy}
       </p>
       <div class="mt-9 flex flex-wrap items-center gap-4">
         <a
-          href="/"
+          href={homePath(lang)}
           class="inline-flex h-12 items-center rounded-full bg-signal px-7 font-semibold text-white transition-colors hover:bg-signal-dark"
         >
-          Back to the reef
+          {notFound.home}
         </a>
         <a
-          href={waLink(waMessages.general)}
+          href={waLink(c.wa.general)}
           target="_blank"
           rel="noopener noreferrer"
           class="inline-flex h-12 items-center rounded-full border border-salt/30 px-7 font-semibold text-salt transition-colors hover:border-salt hover:bg-salt/10"
         >
-          Ask on WhatsApp
+          {notFound.ask}
         </a>
       </div>
     </div>

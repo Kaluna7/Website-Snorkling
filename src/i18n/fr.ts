@@ -1,0 +1,248 @@
+import type { Dict } from '@/i18n/types';
+
+const fr: Dict = {
+  meta: {
+    htmlLang: 'fr',
+    ogLocale: 'fr_FR',
+    title: 'Snorkeling Lokal Amed — sorties snorkeling privées à Amed, Bali',
+    description:
+      'Sorties snorkeling privées à Amed, à l’est de Bali. Jukung traditionnel, guide local, matériel et photos compris. Deux itinéraires : le temple sous-marin, Turtle Point, l’épave japonaise et le récif de Lipah.',
+    socialAlt: 'Récif de corail ensoleillé dans les hauts-fonds d’Amed, à Bali',
+    notFoundTitle: 'Page introuvable — Snorkeling Lokal Amed',
+    notFoundDescription:
+      'Cette page n’est pas sur la carte. Revenez au récif ou écrivez-nous sur WhatsApp pour préparer une sortie à Amed.',
+    touristType: 'Sorties snorkeling, voile et pêche',
+  },
+  ui: {
+    skip: 'Aller au contenu',
+    homeLabel: 'Snorkeling Lokal Amed — accueil',
+    place: 'Amed · est de Bali',
+    sectionsLabel: 'Sections',
+    openMenu: 'Ouvrir le menu',
+    closeMenu: 'Fermer le menu',
+    menuBlurb: 'Sorties snorkeling, voile et pêche privées depuis Amed, à l’est de Bali.',
+    bookWhatsapp: 'Réserver sur WhatsApp',
+    whatsapp: 'WhatsApp',
+    language: 'Langue',
+    closeGallery: 'Fermer la galerie',
+    previousPhoto: 'Photo précédente',
+    nextPhoto: 'Photo suivante',
+    openPhoto: (alt) => `Ouvrir la photo : ${alt}`,
+    photoCounter: 'Photo {n} sur {total}',
+  },
+  nav: [
+    { label: 'Itinéraires', href: '#routes' },
+    { label: 'Sorties', href: '#trips' },
+    { label: 'Galerie', href: '#gallery' },
+    { label: 'À propos', href: '#about' },
+    { label: 'Questions', href: '#questions' },
+  ],
+  wa: {
+    general:
+      'Bonjour Snorkeling Lokal Amed, j’ai trouvé votre site et je souhaite connaître les disponibilités et le tarif d’une sortie.',
+    route: (option, spots) =>
+      `Bonjour Snorkeling Lokal Amed, je souhaite réserver la sortie snorkeling privée — option ${option} (${spots}). Pouvez-vous m’indiquer les disponibilités et le tarif ?`,
+    sailing:
+      'Bonjour Snorkeling Lokal Amed, je souhaite réserver la sortie en voile. Pouvez-vous m’indiquer les disponibilités et le tarif ?',
+    fishing:
+      'Bonjour Snorkeling Lokal Amed, je souhaite réserver la sortie pêche. Pouvez-vous m’indiquer les disponibilités et le tarif ?',
+  },
+  hero: {
+    kicker: 'Sorties privées · Amed, est de Bali',
+    titleLead: 'Découvrez',
+    phrases: [
+      'la beauté d’Amed',
+      'les jardins de corail',
+      'Turtle Point',
+      'les statues englouties',
+      'les matins en jukung',
+      'les tombants de Lipah',
+    ],
+    copy: 'Vivez la beauté d’Amed, à Bali, à bord d’un jukung traditionnel privé, avec un guide de snorkeling local et des souvenirs sous-marins inoubliables.',
+    ctaBook: 'Réserver sur WhatsApp',
+    ctaRoutes: 'Voir les deux itinéraires',
+    caption: 'Jukungs à la ligne d’eau, Amed',
+    facts: ['Jukung privé', 'Guide local', 'Matériel inclus', 'Photos et vidéo'],
+  },
+  proof: {
+    lead: 'Des récifs de corail, des poissons tropicaux et les spots que les bateaux locaux connaissent le mieux.',
+    copy: 'Explorez de beaux récifs, des poissons tropicaux et des spots uniques avec notre équipe locale.',
+    moments: [
+      {
+        image: 'temple',
+        alt: 'Statues du temple sous-marin sur le fond marin à Amed',
+        label: 'Statues sous-marines',
+        size: 'col-span-2 h-[18rem] md:col-span-1 md:h-[27rem]',
+      },
+      {
+        image: 'turtleSwim',
+        alt: 'Un snorkeleur au-dessus d’une tortue marine',
+        label: 'Tortues marines',
+        size: 'h-[13rem] md:h-[21rem] md:mt-14',
+      },
+      {
+        image: 'reefTop',
+        alt: 'Récif de corail ensoleillé avec un banc de poissons',
+        label: 'Récif vivant',
+        size: 'h-[13rem] md:h-[16rem] md:mt-28',
+      },
+    ],
+  },
+  routes: {
+    kicker: 'Sortie snorkeling privée',
+    titleLead: 'Choisissez votre',
+    titleTail: 'itinéraire',
+    copy: 'Deux itinéraires, un jukung privé et un guide local qui connaît ces récifs. Choisissez l’eau qui vous appelle : les deux partent d’Amed avec tout le nécessaire à bord.',
+    option: (n) => `Option ${n}`,
+    cta: 'Vérifier les disponibilités et le prix',
+    items: [
+      {
+        id: 'temple',
+        option: '1',
+        title: 'Temple sous-marin, Turtle Point et récif de corail',
+        blurb:
+          'Trois spots magnifiques à explorer : statues sous-marines, tortues marines et récifs de corail colorés.',
+        spots: ['Temple sous-marin', 'Turtle Point', 'Récif de corail'],
+        image: 'temple',
+        imageAlt: 'Les statues du temple sous-marin d’Amed vues à travers une eau claire',
+        highlights: ['Statues sous-marines', 'Tortues marines', 'Récif de corail'],
+      },
+      {
+        id: 'shipwreck',
+        option: '2',
+        title: 'Épave japonaise, jardin de corail Leandi et récif de Lipah',
+        blurb:
+          'Découvrez l’épave d’Amed, ses jardins de corail vivants et une vie marine magnifique.',
+        spots: ['Épave japonaise', 'Jardin de corail Leandi', 'Récif de Lipah'],
+        image: 'softCoral',
+        imageAlt: 'Corail mou orange et poissons sur une patate de corail à Amed',
+        highlights: ['Épave', 'Jardins de corail', 'Vie marine'],
+      },
+    ],
+  },
+  includes: {
+    kicker: 'À bord',
+    title: 'La sortie comprend',
+    copy: 'Tout ce qu’il faut pour une matinée sur l’eau. Apportez une serviette, de la crème solaire et l’envie d’explorer : nous nous occupons du reste.',
+    note: 'Les spots peuvent changer selon l’état de la mer. Votre guide choisit l’eau la plus calme le jour même.',
+    items: [
+      'Jukung traditionnel privé',
+      'Guide de snorkeling local',
+      'Matériel de snorkeling complet',
+      'Photos et vidéo de la sortie',
+      'Eau minérale',
+    ],
+  },
+  trips: {
+    kicker: 'Plus de temps sur l’eau',
+    titleLead: 'Naviguez, pêchez',
+    titleTail: 'avec nous',
+    copy: 'Le même bateau, le même équipage, une autre façon de passer la journée sur l’eau.',
+    items: [
+      {
+        id: 'sailing',
+        kicker: 'Sortie en voile',
+        title: 'Découvrez Amed depuis l’océan',
+        copy: 'Profitez de la côte d’Amed, de la brise marine et de vues magnifiques à bord d’un jukung traditionnel.',
+        image: 'sunsetJukung',
+        imageAlt: 'Jukungs traditionnels sur l’eau à Amed avec le mont Agung en arrière-plan',
+        cta: 'Réserver la sortie en voile',
+      },
+      {
+        id: 'fishing',
+        kicker: 'Sortie pêche',
+        title: 'Une expérience de pêche locale',
+        copy: 'Rejoignez notre équipe pour une pêche traditionnelle dans les belles eaux d’Amed, à Bali.',
+        image: 'catchSmall',
+        imageAlt: 'Une invitée tenant un thon fraîchement pêché à côté du jukung à Amed',
+        cta: 'Réserver la sortie pêche',
+      },
+    ],
+  },
+  gallery: {
+    kicker: 'De nos sorties',
+    title: 'Sous l’eau',
+    copy: 'Quelques images du récif, de l’épave et du bateau. Chaque sortie est photographiée pour vous.',
+    items: [
+      { image: 'turtleSwim', alt: 'Un snorkeleur au-dessus d’une tortue verte à Amed' },
+      { image: 'reefTop', alt: 'Récif de corail ensoleillé couvert de poissons dans les hauts-fonds d’Amed' },
+      { image: 'pinkCoral', alt: 'Corail mou rose à côté d’un snorkeleur dans une eau bleue' },
+      { image: 'fishCrowd', alt: 'Un snorkeleur entouré de poissons-papillons au-dessus d’un récif' },
+      { image: 'temple', alt: 'Statues du temple sous-marin sur le fond sableux' },
+      { image: 'reefWall', alt: 'Une paroi de corail vue d’en dessous avec des poissons' },
+      { image: 'fishStorm', alt: 'Un immense banc de poissons au-dessus du récif' },
+      { image: 'coralGarden', alt: 'Un jardin de corail qui monte du fond' },
+      { image: 'turtleClose', alt: 'Une tortue marine tout près de l’objectif, un snorkeleur au-dessus' },
+      { image: 'beachGroup', alt: 'Invités en gilet de sauvetage sur la plage d’Amed avant le départ' },
+      { image: 'boatGroup', alt: 'Invités souriants à bord d’un jukung sur l’eau' },
+      { image: 'sunsetJukung', alt: 'Jukungs au coucher du soleil avec le mont Agung au loin' },
+    ],
+  },
+  about: {
+    kicker: 'À propos',
+    titleLead: 'Explorez Amed',
+    titleTail: 'avec les locaux',
+    copy: 'Snorkeling Lokal Amed est une entreprise locale qui fait découvrir la beauté du monde sous-marin et du littoral d’Amed aux voyageurs du monde entier.',
+    punchLead: 'Explorez avec les locaux.',
+    punchTail: 'Vivez Amed.',
+    cta: 'Écrivez-nous sur WhatsApp',
+    photoAlt: 'Invités en gilet de sauvetage sur la plage d’Amed avant le départ en jukung',
+    polaroidAlt: 'Invités à bord d’un jukung traditionnel sur l’eau à Amed',
+  },
+  faq: {
+    kicker: 'Questions',
+    titleLead: 'Bon',
+    titleTail: 'à savoir',
+    copy: 'Quatre questions qu’on nous pose avant de réserver. Pour le reste, écrivez-nous : un local vous répond.',
+    cta: 'Nous écrire sur WhatsApp',
+    items: [
+      {
+        q: 'Quel itinéraire choisir ?',
+        a: 'L’option 1 associe les statues du temple sous-marin à Turtle Point et à un récif de corail. L’option 2 mène à l’épave japonaise, au jardin de corail Leandi et au récif de Lipah. Si vous hésitez, dites-nous sur WhatsApp ce que vous aimeriez voir : nous vous proposerons l’itinéraire qui convient à votre journée.',
+      },
+      {
+        q: 'Qu’est-ce qui est compris dans la sortie ?',
+        a: 'Un jukung traditionnel privé, un guide de snorkeling local, le matériel complet, des photos et une vidéo, et de l’eau minérale.',
+      },
+      {
+        q: 'Les spots changent-ils ?',
+        a: 'Oui. Les spots peuvent varier selon l’état de la mer. Votre guide local choisit l’eau la plus calme et la plus claire du jour pour que la sortie reste agréable et sûre.',
+      },
+      {
+        q: 'Comment connaître les disponibilités et les tarifs ?',
+        a: 'Envoyez-nous un message WhatsApp avec votre date et le nombre de personnes. Nous répondons avec les disponibilités et le tarif de votre sortie.',
+      },
+    ],
+  },
+  booking: {
+    kicker: 'Prochaine étape',
+    titleLead: 'Disponibilités',
+    titleTail: 'et tarifs',
+    copy: 'Envoyez-nous votre date et le nombre de personnes. Nous répondons avec les disponibilités et le tarif de votre sortie, sans formulaire ni acompte.',
+    cta: 'Réserver sur WhatsApp',
+    compare: 'Comparer les deux itinéraires',
+    orMessage: 'Ou écrivez-nous directement au',
+  },
+  footer: {
+    blurb:
+      'Sorties en mer gérées localement depuis Amed, à l’est de Bali. Jukung privé, guide local et le récif où nous avons grandi.',
+    tripsTitle: 'Sorties',
+    infoTitle: 'Infos',
+    routeLabel: (option, spot) => `Itinéraire ${option} — ${spot}`,
+    sailing: 'Sortie en voile',
+    fishing: 'Sortie pêche',
+    note: 'Les spots peuvent changer selon l’état de la mer.',
+    rights: (year) => `© ${year} Snorkeling Lokal Amed. Amed, est de Bali, Indonésie.`,
+    punch: 'Explorez avec les locaux. Vivez Amed.',
+  },
+  notFound: {
+    kicker: '404',
+    titleLead: 'Hors de',
+    titleTail: 'la carte',
+    copy: 'Cette page n’est pas sur notre carte. Le récif, lui, y est toujours. Revenez au départ ou écrivez-nous : nous vous indiquerons le bon spot.',
+    home: 'Retour au récif',
+    ask: 'Demander sur WhatsApp',
+  },
+};
+
+export default fr;

@@ -1,6 +1,10 @@
 ---
 import FaqList from '@/features/faq/FaqList';
-import { faq, waLink, waMessages } from '@/lib/site';
+import { waLink } from '@/lib/site';
+import { content, langFromPath } from '@/i18n';
+
+const c = content(langFromPath(Astro.url.pathname));
+const faq = c.faq;
 ---
 
 <section id="questions" class="scroll-mt-20 bg-shell py-20 md:py-28">
@@ -9,28 +13,28 @@ import { faq, waLink, waMessages } from '@/lib/site';
       <div class="reveal lg:sticky lg:top-28 lg:self-start">
         <p class="flex items-center gap-3 text-[0.78rem] font-semibold uppercase tracking-[0.2em] text-ink-faint">
           <span class="h-px w-8 bg-signal"></span>
-          Questions
+          {faq.kicker}
         </p>
         <h2
           class="mt-4 font-display text-[clamp(2.5rem,6vw,4.6rem)] font-extrabold uppercase leading-[0.9] tracking-[-0.015em] text-ink"
         >
-          Good<br /> to know
+          {faq.titleLead}<br /> {faq.titleTail}
         </h2>
         <p class="mt-5 max-w-sm text-[1.02rem] leading-relaxed text-ink-soft">
-          Four things people ask before booking. Anything else, just message us — a local answers.
+          {faq.copy}
         </p>
         <a
-          href={waLink(waMessages.general)}
+          href={waLink(c.wa.general)}
           target="_blank"
           rel="noopener noreferrer"
           class="mt-7 inline-flex h-12 items-center gap-2 rounded-full border border-ink/25 px-5 text-[0.95rem] font-semibold text-ink transition-colors hover:border-ink/60 hover:bg-ink/[0.04]"
         >
-          Ask us on WhatsApp
+          {faq.cta}
         </a>
       </div>
 
       <div class="reveal">
-        <FaqList client:visible items={faq.map((item) => ({ q: item.q, a: item.a }))} />
+        <FaqList client:visible items={faq.items.map((item) => ({ q: item.q, a: item.a }))} />
       </div>
     </div>
   </div>

@@ -11,9 +11,12 @@ export type GalleryPhoto = {
   alt: string;
 };
 
-type Props = { photos: GalleryPhoto[] };
+type Props = {
+  photos: GalleryPhoto[];
+  labels: { close: string; previous: string; next: string; count: string };
+};
 
-export default function GalleryViewer({ photos }: Props) {
+export default function GalleryViewer({ photos, labels }: Props) {
   const [index, setIndex] = React.useState<number | null>(null);
   const isOpen = index !== null;
 
@@ -50,13 +53,17 @@ export default function GalleryViewer({ photos }: Props) {
             if (event.key === 'ArrowLeft') step(-1);
           }}
         >
-          <Dialog.Title className="sr-only">Photo {index === null ? 0 : index + 1} of {photos.length}</Dialog.Title>
+          <Dialog.Title className="sr-only">
+            {labels.count
+              .replace('{n}', String(index === null ? 0 : index + 1))
+              .replace('{total}', String(photos.length))}
+          </Dialog.Title>
           <Dialog.Description className="sr-only">{active?.alt ?? ''}</Dialog.Description>
 
           <button
             type="button"
             onClick={close}
-            aria-label="Close gallery"
+            aria-label={labels.close}
             className="absolute right-4 top-4 grid size-11 place-items-center rounded-full border border-white/25 text-salt transition-colors hover:bg-white/10 md:right-6 md:top-6"
           >
             <X className="size-5" aria-hidden="true" />
@@ -85,7 +92,7 @@ export default function GalleryViewer({ photos }: Props) {
             <button
               type="button"
               onClick={() => step(-1)}
-              aria-label="Previous photo"
+              aria-label={labels.previous}
               className={cn(
                 'grid size-12 place-items-center rounded-full border border-white/25 text-salt transition-colors hover:bg-white/10',
               )}
@@ -95,7 +102,7 @@ export default function GalleryViewer({ photos }: Props) {
             <button
               type="button"
               onClick={() => step(1)}
-              aria-label="Next photo"
+              aria-label={labels.next}
               className="grid size-12 place-items-center rounded-full border border-white/25 text-salt transition-colors hover:bg-white/10"
             >
               <ChevronRight className="size-5" aria-hidden="true" />

@@ -1,14 +1,10 @@
 ---
 import { Image } from 'astro:assets';
 import { photos } from '@/lib/site';
+import { content, langFromPath } from '@/i18n';
 
-const items = [
-  'Private traditional jukung boat',
-  'Local snorkeling guide',
-  'Complete snorkeling equipment',
-  'Photo & video documentation',
-  'Mineral water',
-];
+const c = content(langFromPath(Astro.url.pathname));
+const items = c.includes.items;
 ---
 
 <section id="includes" class="relative isolate overflow-hidden bg-abyss py-20 text-salt md:py-28">
@@ -31,21 +27,19 @@ const items = [
       <div class="reveal">
         <p class="flex items-center gap-3 text-[0.78rem] font-semibold uppercase tracking-[0.2em] text-reef-soft">
           <span class="h-px w-8 bg-signal"></span>
-          On board
+          {c.includes.kicker}
         </p>
         <h2
           class="mt-4 font-display text-[clamp(2.5rem,6vw,4.6rem)] font-extrabold uppercase leading-[0.9] tracking-[-0.015em]"
         >
-          Trip includes
+          {c.includes.title}
         </h2>
         <p class="mt-5 max-w-md text-[1.02rem] leading-relaxed text-salt/70">
-          Everything you need for a morning on the water. Bring a towel, sunscreen and a sense of
-          adventure — we take care of the rest.
+          {c.includes.copy}
         </p>
 
         <p class="mt-9 max-w-md border-l border-white/25 pl-5 text-[0.95rem] leading-relaxed text-salt/60">
-          Snorkeling spots may vary depending on sea conditions. Your guide picks the calmest water
-          on the day.
+          {c.includes.note}
         </p>
       </div>
 

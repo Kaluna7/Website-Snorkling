@@ -1,6 +1,10 @@
 ---
 import { Image } from 'astro:assets';
-import { photos, waLink, waMessages } from '@/lib/site';
+import { photos, waLink } from '@/lib/site';
+import { content, langFromPath } from '@/i18n';
+
+const c = content(langFromPath(Astro.url.pathname));
+const about = c.about;
 ---
 
 <section id="about" class="scroll-mt-20 bg-salt py-20 md:py-28">
@@ -10,7 +14,7 @@ import { photos, waLink, waMessages } from '@/lib/site';
         <figure class="overflow-hidden rounded-panel bg-abyss ring-1 ring-ink/10 shadow-lift">
           <Image
             src={photos.beachGroup}
-            alt="Guests in life jackets on the beach at Amed before departing with the jukung boat"
+            alt={about.photoAlt}
             widths={[520, 760, 1000]}
             sizes="(min-width: 1024px) 44vw, 92vw"
             loading="lazy"
@@ -23,7 +27,7 @@ import { photos, waLink, waMessages } from '@/lib/site';
         >
           <Image
             src={photos.boatGroup}
-            alt="Guests aboard a traditional jukung boat on the water in Amed"
+            alt={about.polaroidAlt}
             widths={[160, 240]}
             sizes="144px"
             loading="lazy"
@@ -35,33 +39,32 @@ import { photos, waLink, waMessages } from '@/lib/site';
       <div class="reveal lg:pt-6">
         <p class="flex items-center gap-3 text-[0.78rem] font-semibold uppercase tracking-[0.2em] text-ink-faint">
           <span class="h-px w-8 bg-signal"></span>
-          About us
+          {about.kicker}
         </p>
         <h2
           class="mt-4 font-display text-[clamp(2.5rem,6vw,4.6rem)] font-extrabold uppercase leading-[0.9] tracking-[-0.015em] text-ink"
         >
-          Explore Amed<br /> with locals
+          {about.titleLead}<br /> {about.titleTail}
         </h2>
 
         <p class="mt-6 max-w-xl text-[1.05rem] leading-relaxed text-ink-soft md:text-[1.12rem]">
-          Snorkeling Lokal Amed is a locally operated ocean experience business dedicated to sharing the
-          beauty of Amed’s underwater world and coastline with travelers from around the globe.
+          {about.copy}
         </p>
 
         <div class="mt-10 border-t border-line pt-8">
           <p
             class="font-display text-[clamp(1.6rem,3.4vw,2.35rem)] font-bold uppercase leading-[1.05] tracking-[-0.01em] text-ink"
           >
-            Explore with locals.<br />
-            <span class="-mx-1 box-decoration-clone bg-signal/20 px-1">Experience Amed.</span>
+            {about.punchLead}<br />
+            <span class="-mx-1 box-decoration-clone bg-signal/20 px-1">{about.punchTail}</span>
           </p>
           <a
-            href={waLink(waMessages.general)}
+            href={waLink(c.wa.general)}
             target="_blank"
             rel="noopener noreferrer"
             class="mt-7 inline-flex items-center gap-2 text-[1rem] font-semibold text-ink underline decoration-signal decoration-2 underline-offset-[6px] transition-colors hover:text-signal"
           >
-            Talk to us on WhatsApp
+            {about.cta}
             <svg viewBox="0 0 20 20" class="size-4" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
               <path d="M4 10h11M11 5.5 15.5 10 11 14.5" stroke-linecap="round" stroke-linejoin="round" />
             </svg>

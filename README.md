@@ -1,15 +1,25 @@
 # Snorkeling Lokal Amed
 
-One page website for a locally operated snorkeling, sailing and fishing business in Amed, East Bali.
+One website for a locally operated snorkeling, sailing and fishing business in Amed, East Bali.
+English at `/`, French at `/fr/`.
 Astro 5 + React islands + Tailwind CSS 4 + shadcn/Radix primitives.
+
+## Languages
+
+Every word on the page lives in `src/i18n`: `en.ts` (English, the default) and `fr.ts` (French).
+Both files follow the `Dict` type in `src/i18n/types.ts`, so a missing or extra key is a TypeScript error.
+
+- Add a language: copy `en.ts` to `xx.ts`, translate it, then register it in `src/i18n/index.ts` (`dict` and `langNames`) and add `src/pages/xx/index.astro` (same imports as `src/pages/fr/index.astro`).
+- Components read the language from the URL (`langFromPath`), so a page and its sections never disagree.
+- The switcher in the header maps every page to the same section in the other language and keeps the `#anchor` you were reading.
 
 ## Before publishing
 
 Everything the site cannot invent lives in `src/lib/site.ts`:
 
 - `site.whatsappNumber` — the business WhatsApp number in international format (country code, no `+`, no spaces): currently `6285738896378`. Every WhatsApp button on the page reads from it. `site.whatsappDisplay` is the same number shown as text in the booking section and footer (`+62 857-3889-6378`), so change both together.
-- `waMessages` — the message that is pre-filled in WhatsApp for each booking button. Adjust the wording if you want a different tone.
-- `routes`, `trips`, `gallery`, `faq`, `nav` — the copy and photo order for each section.
+- `waMessages` (inside `src/i18n/en.ts` and `fr.ts`) — the message that is pre-filled in WhatsApp for each booking button. Adjust the wording if you want a different tone.
+- `routes`, `trips`, `gallery`, `faq`, `nav` (inside `src/i18n/*.ts`) — the copy and photo order for each section.
 - The canonical URL and social preview come from `site` in `astro.config.mjs` (`https://snorkelinglokalamed.com`). Change it if the site is deployed on another domain.
 
 Photos live in `src/assets/photos` (`p01.jpg` … `p18.jpg`) and are mapped to names in `src/lib/images.ts`.
@@ -48,8 +58,10 @@ src/
     booking/              availability and price band
     site/                 header, footer, mobile book bar, jukung mark
   layouts/BaseLayout.astro  head, metadata, JSON-LD, header/footer shell
-  lib/                    site content, image map, helpers
-  pages/index.astro       the single page
+  i18n/                   every word on the page: en.ts, fr.ts, types.ts
+  lib/                    WhatsApp link, image map, gallery helper
+  pages/index.astro       English page
+  pages/fr/index.astro    French page
   pages/404.astro         not found page
   styles/global.css       design tokens and shared classes
 ```
@@ -65,7 +77,7 @@ The site is static, so Cloudflare only needs the built folder.
 
 ## Notes
 
-- The hero headline types through the phrases in `typedPhrases` (`src/features/hero/Hero.astro`) and erases them again. `prefers-reduced-motion` keeps the first phrase static.
+- The hero headline types through the phrases in `hero.phrases` (`src/i18n/en.ts` and `fr.ts`) and erases them again. `prefers-reduced-motion` keeps the first phrase static.
 
 - Images are WebP with generated widths, lazily loaded below the fold.
 - All motion is CSS and respects `prefers-reduced-motion`.

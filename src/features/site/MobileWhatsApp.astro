@@ -1,12 +1,15 @@
 ---
-import { waLink, waMessages } from '@/lib/site';
+import { waLink } from '@/lib/site';
+import { content, langFromPath } from '@/i18n';
+
+const c = content(langFromPath(Astro.url.pathname));
 ---
 
 <a
-  href={waLink(waMessages.general)}
+  href={waLink(c.wa.general)}
   target="_blank"
   rel="noopener noreferrer"
-  aria-label="Book via WhatsApp"
+  aria-label={c.ui.bookWhatsapp}
   class="fixed z-40 flex size-14 items-center justify-center rounded-full bg-wa text-white shadow-float ring-1 ring-white/30 transition-[background-color,transform] duration-200 hover:bg-wa-deep active:scale-95 md:hidden [html.nav-open_&]:hidden"
   style="right: calc(1rem + env(safe-area-inset-right)); bottom: calc(1rem + env(safe-area-inset-bottom))"
 >

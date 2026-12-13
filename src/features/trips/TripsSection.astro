@@ -1,6 +1,11 @@
 ---
 import { Image } from 'astro:assets';
-import { photos, trips, waLink } from '@/lib/site';
+import { photos, waLink } from '@/lib/site';
+import { content, langFromPath } from '@/i18n';
+
+const c = content(langFromPath(Astro.url.pathname));
+const trips = c.trips.items;
+const messageFor = (id: string) => (id === 'sailing' ? c.wa.sailing : c.wa.fishing);
 ---
 
 <section id="trips" class="scroll-mt-20 bg-salt py-20 md:py-28">
@@ -9,16 +14,16 @@ import { photos, trips, waLink } from '@/lib/site';
       <div>
         <p class="flex items-center gap-3 text-[0.78rem] font-semibold uppercase tracking-[0.2em] text-ink-faint">
           <span class="h-px w-8 bg-signal"></span>
-          More time on the water
+          {c.trips.kicker}
         </p>
         <h2
           class="mt-4 font-display text-[clamp(2.5rem,6vw,4.6rem)] font-extrabold uppercase leading-[0.9] tracking-[-0.015em] text-ink"
         >
-          Sail &amp; fish<br /> with us
+          {c.trips.titleLead}<br /> {c.trips.titleTail}
         </h2>
       </div>
       <p class="max-w-sm text-[1.02rem] leading-relaxed text-ink-soft">
-        The same boat, the same crew, a different way to spend the day on the water.
+        {c.trips.copy}
       </p>
     </header>
 
@@ -53,7 +58,7 @@ import { photos, trips, waLink } from '@/lib/site';
               </h3>
               <p class="mt-3 max-w-md text-[0.98rem] leading-relaxed text-salt/75">{trip.copy}</p>
               <a
-                href={waLink(trip.message)}
+                href={waLink(messageFor(trip.id))}
                 target="_blank"
                 rel="noopener noreferrer"
                 class="mt-6 inline-flex h-12 items-center gap-2 rounded-full border border-white/35 bg-white/10 px-5 text-[0.95rem] font-semibold text-salt backdrop-blur-md transition-colors hover:border-white/70 hover:bg-white/20"

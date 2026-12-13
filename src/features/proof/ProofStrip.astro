@@ -1,27 +1,10 @@
 ---
 import { Image } from 'astro:assets';
 import { photos } from '@/lib/site';
+import { content, langFromPath } from '@/i18n';
 
-const moments = [
-  {
-    image: photos.temple,
-    alt: 'Underwater temple statues on the sea floor in Amed',
-    label: 'Underwater statues',
-    size: 'col-span-2 h-[18rem] md:col-span-1 md:h-[27rem]',
-  },
-  {
-    image: photos.turtleSwim,
-    alt: 'A snorkeler swimming above a sea turtle',
-    label: 'Sea turtles',
-    size: 'h-[13rem] md:h-[21rem] md:mt-14',
-  },
-  {
-    image: photos.reefTop,
-    alt: 'Sunlit coral reef with a cloud of fish',
-    label: 'Living reef',
-    size: 'h-[13rem] md:h-[16rem] md:mt-28',
-  },
-];
+const c = content(langFromPath(Astro.url.pathname));
+const moments = c.proof.moments;
 ---
 
 <section class="relative bg-salt pb-6 pt-14 md:pb-10 md:pt-20">
@@ -30,10 +13,10 @@ const moments = [
       <p
         class="reveal max-w-2xl font-display text-[clamp(1.6rem,3.4vw,2.5rem)] font-semibold uppercase leading-[1.05] tracking-[-0.01em] text-ink"
       >
-        Coral reefs, tropical fish and the spots the local boats know best.
+        {c.proof.lead}
       </p>
       <p class="reveal max-w-xs text-[0.95rem] leading-relaxed text-ink-soft">
-        Explore beautiful coral reefs, tropical fish, and unique snorkeling spots with our local team.
+        {c.proof.copy}
       </p>
     </div>
 
@@ -48,7 +31,7 @@ const moments = [
             style={`transition-delay:${index * 90}ms`}
           >
             <Image
-              src={moment.image}
+              src={photos[moment.image]}
               alt={moment.alt}
               widths={[420, 680, 900]}
               sizes="(min-width: 768px) 33vw, 50vw"

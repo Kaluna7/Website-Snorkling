@@ -1,5 +1,6 @@
 import { getImage } from 'astro:assets';
-import { gallery, photos } from '@/lib/site';
+import { photos } from '@/lib/site';
+import type { GalleryCopy } from '@/i18n/types';
 
 export type GalleryPhoto = {
   src: string;
@@ -8,9 +9,9 @@ export type GalleryPhoto = {
   alt: string;
 };
 
-export async function galleryPhotos(): Promise<GalleryPhoto[]> {
+export async function galleryPhotos(items: GalleryCopy[]): Promise<GalleryPhoto[]> {
   return Promise.all(
-    gallery.map(async (item) => {
+    items.map(async (item) => {
       const image = photos[item.image];
       const optimized = await getImage({
         src: image,

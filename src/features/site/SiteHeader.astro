@@ -5,7 +5,8 @@ import { nav, site, waLink, waMessages } from '@/lib/site';
 <header
   id="site-header"
   data-scrolled="false"
-  class="group/header fixed inset-x-0 top-0 z-50 px-2 pt-2 sm:px-3 sm:pt-3 md:pt-4"
+  data-hidden="false"
+  class="group/header fixed inset-x-0 top-0 z-50 px-2 pt-2 transition-transform duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)] data-[hidden=true]:-translate-y-[135%] sm:px-3 sm:pt-3 md:pt-4"
 >
   <div class="wrap">
     <div
@@ -121,13 +122,43 @@ import { nav, site, waLink, waMessages } from '@/lib/site';
   let menuOpen = false;
 
   if (header) {
+    // Phones and tablets tuck the bar away while the reader scrolls down the page and
+    // bring it back on the first upward swipe, so the photo gets the whole screen.
+    const phone = window.matchMedia('(max-width: 1023px)');
+    let tucked = false;
+    let lastY = window.scrollY;
+
+    const setTucked = (next: boolean) => {
+      const want = next && phone.matches && !menuOpen;
+      if (want === tucked) return;
+      tucked = want;
+      header.dataset.hidden = String(want);
+    };
+
     // The pill turns solid once the page has moved, and stays solid while the menu is
     // open so the light logo never sits on the dark hero image.
     const setState = () => {
       header.dataset.scrolled = String(menuOpen || window.scrollY > 24);
     };
+
+    const onScroll = () => {
+      const y = window.scrollY;
+      const delta = y - lastY;
+      lastY = y;
+      setState();
+
+      // A few pixels of movement are a rounded corner or a finger resting, not an intent.
+      if (Math.abs(delta) < 5) return;
+      if (y < 120) setTucked(false);
+      else setTucked(delta > 0);
+    };
+
     setState();
-    window.addEventListener('scroll', setState, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    // Tabbing into the bar must never move the target off screen.
+    header.addEventListener('focusin', () => setTucked(false));
+    phone.addEventListener('change', () => setTucked(false));
 
     if (toggle && panel) {
       const iconOpen = toggle.querySelector<SVGElement>('[data-icon-open]');
@@ -141,6 +172,7 @@ import { nav, site, waLink, waMessages } from '@/lib/site';
         iconOpen?.classList.toggle('hidden', open);
         iconClose?.classList.toggle('hidden', !open);
         document.documentElement.classList.toggle('nav-open', open);
+        setTucked(false);
         setState();
       };
 

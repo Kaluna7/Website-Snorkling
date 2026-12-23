@@ -31,7 +31,8 @@ const messageFor = (id: string) => (id === 'sailing' ? c.wa.sailing : c.wa.fishi
       {
         trips.map((trip, index) => (
           <article
-            class="reveal group relative isolate flex min-h-[30rem] flex-col justify-end overflow-hidden rounded-panel bg-abyss md:min-h-[34rem]"
+            id={`trip-${trip.id}`}
+            class="reveal group relative isolate flex min-h-[30rem] scroll-mt-28 flex-col justify-end overflow-hidden rounded-panel bg-abyss md:min-h-[34rem]"
             style={`transition-delay:${index * 110}ms`}
           >
             <Image

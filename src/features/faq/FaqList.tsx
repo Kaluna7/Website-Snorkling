@@ -22,7 +22,11 @@ export default function FaqList({ items }: { items: Item[] }) {
               </span>
             </Accordion.Trigger>
           </Accordion.Header>
-          <Accordion.Content className="overflow-hidden data-[state=open]:animate-[accordion-down_260ms_cubic-bezier(0.2,0.8,0.2,1)] data-[state=closed]:animate-[accordion-up_200ms_cubic-bezier(0.4,0,1,1)]">
+          {/* forceMount keeps every answer in the HTML, so search engines can read it while closed. */}
+          <Accordion.Content
+            forceMount
+            className="overflow-hidden data-[state=closed]:hidden data-[state=open]:animate-[accordion-down_260ms_cubic-bezier(0.2,0.8,0.2,1)]"
+          >
             <p className="max-w-2xl pb-6 pr-10 text-[1rem] leading-relaxed text-ink-soft">{item.a}</p>
           </Accordion.Content>
         </Accordion.Item>

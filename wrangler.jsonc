@@ -6,6 +6,8 @@
   // ./dist, so this Worker only serves that folder as static assets.
   "assets": {
     "directory": "./dist",
+    // Unknown URLs get dist/404.html with a real 404 status.
+    "not_found_handling": "404-page",
   },
   "observability": {
     "enabled": true,

@@ -75,6 +75,13 @@ The site is static, so Cloudflare only needs the built folder.
 - If the project is on Cloudflare Pages instead of Workers: leave the deploy command empty and set the output directory to `dist`.
 - Locally: `npm run deploy` builds and uploads. The Worker name is `snorkeling-lokal-amed`; attach the custom domain in the Cloudflare dashboard (Workers → the Worker → Settings → Domains & Routes).
 
+## SEO
+
+- `/robots.txt` and `/sitemap.xml` are generated at build time (`src/pages/robots.txt.ts`, `src/pages/sitemap.xml.ts`) from `site` in `astro.config.mjs` and the languages in `src/i18n`.
+- Page titles and descriptions live under `meta` in `src/i18n/*.ts`. Keep titles under about 60 characters and descriptions under about 160.
+- Structured data (business, trips, FAQ) is built from the same copy in `src/lib/schema.ts`. Only add facts that are visible on the page.
+- The 404 page is `noindex`; `wrangler.jsonc` makes Cloudflare serve it for unknown URLs.
+
 ## Notes
 
 - The hero headline types through the phrases in `hero.phrases` (`src/i18n/en.ts` and `fr.ts`) and erases them again. `prefers-reduced-motion` keeps the first phrase static.

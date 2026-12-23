@@ -4,14 +4,13 @@ const en: Dict = {
   meta: {
     htmlLang: 'en',
     ogLocale: 'en_US',
-    title: 'Snorkeling Lokal Amed — private snorkeling trips in Amed, Bali',
+    title: 'Private Snorkeling in Amed, Bali | Snorkeling Lokal Amed',
     description:
-      'Private snorkeling trips in Amed, East Bali. Traditional jukung boat, local guide, equipment and photos included. Two routes across the underwater temple, Turtle Point, the Japanese shipwreck and Lipah reef.',
+      'Private snorkeling trips in Amed, Bali by traditional jukung boat. Underwater temple, turtles and Japanese shipwreck. Local guide, gear and photos included.',
     socialAlt: 'Sunlit coral reef in the shallows of Amed, Bali',
     notFoundTitle: 'Page not found — Snorkeling Lokal Amed',
     notFoundDescription:
       'This page is not on the map. Head back to the reef, or message us on WhatsApp to plan a trip in Amed.',
-    touristType: 'Snorkelling, sailing and fishing trips',
   },
   ui: {
     skip: 'Skip to content',
@@ -48,7 +47,7 @@ const en: Dict = {
       'Hi Snorkeling Lokal Amed, I would like to book the fishing trip. Could you tell me the availability and price?',
   },
   hero: {
-    kicker: 'Private trips · Amed, East Bali',
+    kicker: 'Private snorkeling trips · Amed, East Bali',
     titleLead: 'Discover Amed’s',
     phrases: [
       'underwater beauty',
@@ -62,6 +61,8 @@ const en: Dict = {
     ctaBook: 'Book via WhatsApp',
     ctaRoutes: 'See the two routes',
     caption: 'Jukung boats at the waterline, Amed',
+    imageAlt: 'A huge school of fish drifting over the coral reef in Amed, Bali',
+    sideImageAlt: 'Traditional jukung boats on the water at Amed with Mount Agung at sunset',
     facts: ['Private jukung boat', 'Local snorkeling guide', 'Gear included', 'Photos & video'],
   },
   proof: {

@@ -22,7 +22,7 @@ const longestPhrase = typedPhrases.reduce((a, b) => (b.length > a.length ? b : a
   <div class="absolute inset-0 -z-10 overflow-hidden">
     <Image
       src={photos.fishStorm}
-      alt="A huge school of fish drifting over the coral reef in Amed, Bali"
+      alt={hero.imageAlt}
       widths={[720, 1080, 1440, 1920]}
       sizes="100vw"
       loading="eager"
@@ -52,9 +52,9 @@ const longestPhrase = typedPhrases.reduce((a, b) => (b.length > a.length ? b : a
         <h1
           class="mt-5 font-display text-[clamp(2.9rem,7.9vw,6.4rem)] font-extrabold uppercase leading-[0.86] tracking-[-0.015em]"
         >
-          {hero.titleLead}
+          {hero.titleLead}{' '}
           <span class="type-line" data-typewriter data-phrases={JSON.stringify(typedPhrases)}>
-            <span class="type-sizer" aria-hidden="true">{longestPhrase}</span>
+            <span class="type-sizer" data-longest={longestPhrase} aria-hidden="true"></span>
             <span class="type-flow">
               <span data-typewriter-text>{typedPhrases[0]}</span>
               <span class="type-caret" aria-hidden="true"></span>
@@ -98,7 +98,7 @@ const longestPhrase = typedPhrases.reduce((a, b) => (b.length > a.length ? b : a
       >
         <Image
           src={photos.sunsetJukung}
-          alt="Traditional jukung boats on the water at Amed with Mount Agung at sunset"
+          alt={hero.sideImageAlt}
           widths={[360, 560, 760]}
           sizes="(min-width: 1280px) 352px, 320px"
           loading="lazy"
@@ -228,6 +228,11 @@ const longestPhrase = typedPhrases.reduce((a, b) => (b.length > a.length ? b : a
   .type-sizer {
     display: block;
     visibility: hidden;
+  }
+
+  /* Drawn by CSS so the h1 holds the headline once, not twice. */
+  .type-sizer::before {
+    content: attr(data-longest);
   }
 
   .type-flow {

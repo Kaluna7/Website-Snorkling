@@ -4,14 +4,13 @@ const fr: Dict = {
   meta: {
     htmlLang: 'fr',
     ogLocale: 'fr_FR',
-    title: 'Snorkeling Lokal Amed — sorties snorkeling privées à Amed, Bali',
+    title: 'Snorkeling privé à Amed, Bali | Snorkeling Lokal Amed',
     description:
-      'Sorties snorkeling privées à Amed, à l’est de Bali. Jukung traditionnel, guide local, matériel et photos compris. Deux itinéraires : le temple sous-marin, Turtle Point, l’épave japonaise et le récif de Lipah.',
+      'Sorties snorkeling privées à Amed, Bali, en jukung traditionnel : temple sous-marin, tortues et épave japonaise. Guide local, matériel et photos compris.',
     socialAlt: 'Récif de corail ensoleillé dans les hauts-fonds d’Amed, à Bali',
     notFoundTitle: 'Page introuvable — Snorkeling Lokal Amed',
     notFoundDescription:
       'Cette page n’est pas sur la carte. Revenez au récif ou écrivez-nous sur WhatsApp pour préparer une sortie à Amed.',
-    touristType: 'Sorties snorkeling, voile et pêche',
   },
   ui: {
     skip: 'Aller au contenu',
@@ -48,7 +47,7 @@ const fr: Dict = {
       'Bonjour Snorkeling Lokal Amed, je souhaite réserver la sortie pêche. Pouvez-vous m’indiquer les disponibilités et le tarif ?',
   },
   hero: {
-    kicker: 'Sorties privées · Amed, est de Bali',
+    kicker: 'Sorties snorkeling privées · Amed, est de Bali',
     titleLead: 'Découvrez',
     phrases: [
       'la beauté d’Amed',
@@ -62,6 +61,8 @@ const fr: Dict = {
     ctaBook: 'Réserver sur WhatsApp',
     ctaRoutes: 'Voir les deux itinéraires',
     caption: 'Jukungs à la ligne d’eau, Amed',
+    imageAlt: 'Un immense banc de poissons au-dessus du récif de corail à Amed, Bali',
+    sideImageAlt: 'Jukungs traditionnels sur l’eau à Amed avec le mont Agung au coucher du soleil',
     facts: ['Jukung privé', 'Guide local', 'Matériel inclus', 'Photos et vidéo'],
   },
   proof: {

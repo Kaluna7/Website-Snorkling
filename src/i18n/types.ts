@@ -42,7 +42,6 @@ export type Dict = {
     socialAlt: string;
     notFoundTitle: string;
     notFoundDescription: string;
-    touristType: string;
   };
   ui: {
     skip: string;
@@ -77,6 +76,8 @@ export type Dict = {
     ctaBook: string;
     ctaRoutes: string;
     caption: string;
+    imageAlt: string;
+    sideImageAlt: string;
     facts: string[];
   };
   proof: { lead: string; copy: string; moments: MomentCopy[] };
